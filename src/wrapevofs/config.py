@@ -182,6 +182,13 @@ class GAConfig:
     - "cpu": scikit-learn RandomForestClassifier
     - "gpu": cuML RandomForestClassifier
     - "auto": cuML when available, otherwise scikit-learn
+
+    search_mode="standard" retains the original initial_off_ratio and bit flips.
+    Experimental "target" initializes at target_k and uses swap mutation with
+    occasional size changes. "target_seeded" also places the RFECV target
+    subset into the first slot of each initial population.
+    "stable_core" protects recurrent features, caps size at target_k and
+    penalizes normalized size and instability during development search.
     """
 
     enabled: bool = True
@@ -221,6 +228,13 @@ class GAConfig:
             "n_bins": 16,
         }
     )
+    search_mode: str = "standard"
+    stability_repeats: int = 24
+    stability_sample_fraction: float = 0.75
+    stability_core_fraction: float = 0.5
+    stability_min_frequency: float = 0.5
+    stability_trees: int = 64
+    stability_weight: float = 0.10
 
 
 @dataclass

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.4.0 - 2026-12-11
+
+- Added the experimental WrapEvoFS v2.2 research procedure through the
+  `run_adaptive_search` Python API. It groups correlated predictors, scores
+  candidate panels and selects an observed panel on the training data.
+- Added optional Pareto, consensus, group and swap searches. The search
+  objectives cover discrimination, subset size, agreement and redundancy.
+- Added target, seeded target and stable-core modes to the existing genetic
+  search. The default pipeline retains RFECV size guidance.
+- Reject explicit features that include the target or excluded columns.
+- Added a synthetic adaptive example and tests. Package versions follow the
+  0.x release series. The v2.2 label identifies the research procedure.
+
 ## 0.3.0 - 2026-11-12
 
 - Added opt-in `calibrate_tolerance` and `ToleranceCalibrationResult` for multiple development candidate banks, leaving existing single-bank behavior and reference defaults unchanged.

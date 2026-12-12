@@ -41,6 +41,11 @@ def build_parser() -> argparse.ArgumentParser:
         help="Override GA Random Forest evaluator backend.",
     )
     run.add_argument(
+        "--ga-search-mode",
+        choices=["standard", "target", "target_seeded", "stable_core"],
+        help="Override GA search mode. stable_core uses untruncated fitness.",
+    )
+    run.add_argument(
         "--ga-fitness-mode",
         choices=["legacy_zero_truncated_linear", "untruncated_shifted_linear"],
         help="GA ranking objective; archived configurations use the legacy mode.",
@@ -98,8 +103,15 @@ def main(argv: list[str] | None = None) -> int:
             config.rfecv.method_max_features_to_consider["boruta_rf"] = args.boruta_rfecv_max
         if args.ga_backend:
             config.ga.backend = args.ga_backend
+        if args.ga_search_mode:
+            config.ga.search_mode = args.ga_search_mode
+            if args.ga_search_mode == "stable_core" and not args.ga_fitness_mode:
+                config.ga.fitness_mode = "untruncated_shifted_linear"
         if args.ga_fitness_mode:
             config.ga.fitness_mode = args.ga_fitness_mode
+        if (args.run_ga and config.ga.search_mode == "stable_core"
+                and config.ga.fitness_mode != "untruncated_shifted_linear"):
+            raise SystemExit("stable_core requires --ga-fitness-mode untruncated_shifted_linear.")
         if args.locking_strategy:
             config.locking.enabled = True
             config.locking.strategy = args.locking_strategy

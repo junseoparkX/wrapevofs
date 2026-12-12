@@ -5,7 +5,7 @@
 [![CI](https://github.com/junseoparkX/wrapevofs-package/actions/workflows/ci.yml/badge.svg)](https://github.com/junseoparkX/wrapevofs-package/actions/workflows/ci.yml)
 [![License](https://img.shields.io/pypi/l/wrapevofs.svg)](LICENSE)
 
-WrapEvoFS is a Python package for auditable stochastic feature compression. It combines branch-specific screening, RFECV-derived size guidance, repeated genetic searches, and deterministic regret-constrained representative locking for binary or multiclass tabular classification. Selection and locking use development data only; held-out outcomes are not inputs to the locking decision.
+WrapEvoFS selects a feature panel for binary or multiclass tabular classification and records how the panel was chosen. The default workflow combines screening, RFECV size guidance, repeated genetic searches and representative locking. Package 0.4.0 also provides the experimental **v2.2 adaptive search**, which chooses an initial panel from correlated feature groups without an RFECV size target. Both procedures use development data for selection and locking.
 
 [![Figure 1. WrapEvoFS development-only selection and representative-locking workflow](https://raw.githubusercontent.com/junseoparkX/wrapevofs-package/main/.github/assets/figure-1-workflow.png)](https://github.com/junseoparkX/wrapevofs-package/blob/main/.github/assets/figure-1-workflow.pdf)
 
@@ -31,10 +31,10 @@ WrapEvoFS supports Python 3.10–3.12. Install the latest public release from
 python -m pip install wrapevofs
 ```
 
-For an exact installation with the opt-in calibration API:
+To install the version that introduces the v2.2 research procedure:
 
 ```bash
-python -m pip install wrapevofs==0.3.0
+python -m pip install wrapevofs==0.4.0
 ```
 
 The earlier reference release remains available for reproducing archived analyses:
@@ -61,6 +61,32 @@ python -m pip install -e ".[all]"
 ```
 
 ## Python API
+
+### Adaptive search (v2.2)
+
+Start with a numeric pandas DataFrame and an aligned classification Series.
+Fit imputation and screening on each training split before calling the selector.
+
+```python
+from wrapevofs import run_adaptive_search
+
+fit = run_adaptive_search(X_train, y_train)
+print(fit.mode, fit.selected_features)
+print(fit.to_dict()["choices"]["predictive"])
+```
+
+The search considers AUROC, panel size, training agreement and redundancy.
+It may keep the starting panel. A final scoring pass selects a representative
+from the eligible runs. The tolerance applies to development scores only.
+Evaluate the selected features on separate data.
+
+Run [the synthetic example](https://github.com/junseoparkX/wrapevofs-package/blob/main/examples/toy_adaptive.py)
+or read the [adaptive search guide](https://github.com/junseoparkX/wrapevofs-package/blob/main/docs/ADAPTIVE_V2_2.md).
+The [Pareto search](https://github.com/junseoparkX/wrapevofs-package/blob/main/docs/PARETO_V2_2.md)
+and [consensus search](https://github.com/junseoparkX/wrapevofs-package/blob/main/docs/CONSENSUS_V2_2.md)
+also have separate entry points.
+
+### Reference pipeline
 
 ```python
 import pandas as pd
@@ -109,7 +135,7 @@ See [`configs/recommended_regret_constrained.yaml`](configs/recommended_regret_c
 
 ### Optional multi-bank tolerance calibration
 
-Version 0.3.0 adds `calibrate_tolerance(banks, *, delta_grid=None, fold_ids=None)`.
+Version 0.3.0 introduced `calibrate_tolerance(banks, *, delta_grid=None, fold_ids=None)`.
 It accepts only candidate feature sets, development scores and aligned development
 fold vectors (plus provenance labels). It searches zero and all observed
 within-bank score gaps, applies a development-fold SE heuristic, and maximizes

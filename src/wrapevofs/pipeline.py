@@ -225,6 +225,11 @@ class WrapEvoPipeline:
                 target_k=target.target_k,
                 name=f"{name}_ga_rf",
                 config=ga_config,
+                initial_features=(
+                    target.selected_features_at_target
+                    if ga_config.search_mode == "target_seeded"
+                    else None
+                ),
             )
         return results
 
@@ -254,8 +259,14 @@ class WrapEvoPipeline:
                     "to audit every run."
                 )
             X_development = first_stage[name].transform(prepared.X_train)
+            # In stable_core, identical masks from different runs should have
+            # identical locking scores. Preserve archived seeding in other modes.
+            common_seed = ga_result.metadata.get("search_mode") == "stable_core"
             run_seeds = {
-                int(solution.run_id): self.config.ga.random_state + int(solution.run_id)
+                int(solution.run_id): (
+                    self.config.locking.random_state if common_seed
+                    else self.config.ga.random_state + int(solution.run_id)
+                )
                 for solution in ga_result.top_solutions
             }
             candidates = score_candidate_feature_sets(

@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "wrapevofs"
-version = "0.3.0"
+version = "0.4.0"
 description = "Auditable stochastic feature compression with regret-constrained representative locking."
 readme = "README.md"
 requires-python = ">=3.10,<3.13"

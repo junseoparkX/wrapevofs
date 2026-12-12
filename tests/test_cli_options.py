@@ -5,6 +5,8 @@ def test_cli_exposes_upgraded_ga_locking_and_metric_options():
     args = build_parser().parse_args(
         [
             "run",
+            "--ga-search-mode",
+            "stable_core",
             "--csv",
             "input.csv",
             "--target",
@@ -28,6 +30,7 @@ def test_cli_exposes_upgraded_ga_locking_and_metric_options():
         ]
     )
 
+    assert args.ga_search_mode == "stable_core"
     assert args.ga_fitness_mode == "untruncated_shifted_linear"
     assert args.locking_strategy == "regret_constrained_medoid"
     assert args.locking_tolerance_mode == "relative"

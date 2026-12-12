@@ -73,7 +73,7 @@ def train_test_split_frame(
     drop_columns: list[str] | None = None,
     label_mapping: dict[str, int] | None = None,
 ) -> SplitData:
-    """Split a single dataframe into X/y train/test parts."""
+    """Split X/y, rejecting explicit features that conflict with exclusions."""
 
     config = config or SplitConfig()
     if target_column not in df.columns:
@@ -84,7 +84,11 @@ def train_test_split_frame(
     if feature_columns is None:
         feature_columns = [column for column in df.columns if column not in drop_set]
 
-    X = df.loc[:, feature_columns].copy()
+    # Inspect resolved labels so boolean selectors cannot bypass exclusions.
+    selected = df.loc[:, feature_columns]
+    if drop_set.intersection(selected.columns):
+        raise ValueError("feature_columns must exclude target_column and drop_columns.")
+    X = selected.copy()
     y = df.loc[:, target_column].copy()
     if label_mapping is not None:
         y = y.map(label_mapping)

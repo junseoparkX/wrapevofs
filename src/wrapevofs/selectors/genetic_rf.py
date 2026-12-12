@@ -6,7 +6,7 @@ import json
 import hashlib
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
-from typing import Any
+from typing import Any, Sequence
 
 import numpy as np
 import pandas as pd
@@ -15,6 +15,7 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score, roc_auc_sco
 from sklearn.model_selection import StratifiedKFold
 
 from wrapevofs.config import GAConfig
+from wrapevofs.selectors.stability import StabilityProfile, estimate_stability
 from wrapevofs._scoring import infer_problem_type, unique_classes
 from wrapevofs._version import ARTIFACT_SCHEMA_VERSION, __version__
 
@@ -193,13 +194,16 @@ def _initial_population(
     n_features: int,
     off_ratio: float,
     rng: np.random.Generator,
+    *,
+    target_k: int | None = None,
+    initial_mask: np.ndarray | None = None,
 ) -> list[np.ndarray]:
     if population_size < 2:
         raise ValueError("population_size must be at least 2.")
     if n_features < 1:
         raise ValueError("GA requires at least one feature.")
 
-    off_count = int(off_ratio * n_features)
+    off_count = int(off_ratio * n_features) if target_k is None else n_features - target_k
     population = []
     for _ in range(population_size):
         chromosome = np.ones(n_features, dtype=bool)
@@ -209,6 +213,9 @@ def _initial_population(
         if not chromosome.any():
             chromosome[rng.integers(0, n_features)] = True
         population.append(chromosome)
+    if initial_mask is not None:
+        # Keep the remaining random draws paired with the unseeded target mode.
+        population[0] = initial_mask.copy()
     return population
 
 
@@ -323,6 +330,7 @@ def _evaluate_chromosome_details(
     config: GAConfig,
     seed: int,
     backend: _RFBackend,
+    profile: StabilityProfile | None = None,
 ) -> _ChromosomeEvaluation:
     col_idx = np.where(chromosome)[0]
     if col_idx.size == 0:
@@ -339,13 +347,22 @@ def _evaluate_chromosome_details(
         fold_scores.append(_score_fold(clf, X_te, y_te, config.fitness_metric))
 
     base_score = float(np.mean(fold_scores))
-    components = fitness_components(
-        base_score=base_score,
-        feature_count=int(col_idx.size),
-        target_k=target_k,
-        size_penalty_lambda=config.size_penalty_lambda,
-        fitness_mode=config.fitness_mode,
-    )
+    if profile is None:
+        components = fitness_components(
+            base_score=base_score,
+            feature_count=int(col_idx.size),
+            target_k=target_k,
+            size_penalty_lambda=config.size_penalty_lambda,
+            fitness_mode=config.fitness_mode,
+        )
+    else:
+        # Scalarize three explicit objectives on comparable [0, 1] scales.
+        penalty = (config.size_penalty_lambda * col_idx.size / target_k
+                   + config.stability_weight * (1.0 - profile.dice(chromosome)))
+        raw = base_score - penalty
+        components = dict(raw_objective=raw, ranking_score=raw,
+                          legacy_truncated_fitness=max(0.0, raw),
+                          target_deviation=target_k - col_idx.size, penalty_amount=penalty)
     return _ChromosomeEvaluation(
         base_score=base_score,
         raw_objective=float(components["raw_objective"]),
@@ -392,6 +409,8 @@ def _evaluate_population_detailed(
     config: GAConfig,
     seed: int,
     backend: _RFBackend,
+    *,
+    profile: StabilityProfile | None = None,
 ) -> _PopulationEvaluation:
     evaluations: list[_ChromosomeEvaluation] = []
     for idx, chromosome in enumerate(population):
@@ -404,6 +423,7 @@ def _evaluate_population_detailed(
             config,
             seed + idx * 1009,
             backend,
+            **({"profile": profile} if profile is not None else {}),
         )
         evaluations.append(evaluation)
     ranking_scores = np.asarray([item.ranking_score for item in evaluations], dtype=float)
@@ -529,6 +549,68 @@ def _mutate(
     return mutated
 
 
+def _mutate_target(
+    chromosome: np.ndarray,
+    mutation_rate: float,
+    rng: np.random.Generator,
+) -> np.ndarray:
+    """Swap S uniformly chosen pairs, then attempt a single size edit.
+
+    For m selected out of p, S ~ Binomial(min(m, p-m), mutation_rate).
+    Addition and removal each have probability mutation_rate / 2. Infeasible
+    moves stay put at the boundaries. Crossover can create an empty child,
+    which always needs repair, even with mutation disabled.
+    """
+    mutated = chromosome.copy()
+    if not mutated.any():
+        mutated[rng.integers(len(mutated))] = True
+    if mutation_rate == 0:
+        return mutated
+    active = np.flatnonzero(mutated)
+    inactive = np.flatnonzero(~mutated)
+    swaps = rng.binomial(min(active.size, inactive.size), mutation_rate)
+    if swaps:
+        mutated[rng.choice(active, size=swaps, replace=False)] = False
+        mutated[rng.choice(inactive, size=swaps, replace=False)] = True
+    if rng.random() < mutation_rate:
+        add = bool(rng.integers(2))
+        if (add and inactive.size) or (not add and active.size > 1):
+            mutated[rng.choice(np.flatnonzero(mutated != add))] = add
+    return mutated
+
+
+def _search_seed(
+    config: GAConfig,
+    columns: pd.Index,
+    target_k: int,
+    initial_features: Sequence[str] | None,
+) -> np.ndarray | None:
+    if config.search_mode not in ("standard", "target", "target_seeded", "stable_core"):
+        raise ValueError("ga.search_mode must be standard, target, target_seeded or stable_core.")
+    if config.search_mode != "standard":
+        if not 0 <= config.mutation_rate <= 1:
+            raise ValueError("Target search requires mutation_rate between 0 and 1.")
+        if isinstance(target_k, (bool, np.bool_)) or not isinstance(target_k, (int, np.integer)):
+            raise ValueError("Target search requires an integer target_k.")
+    if config.search_mode != "target_seeded":
+        if initial_features is not None:
+            raise ValueError("initial_features requires ga.search_mode='target_seeded'.")
+        return None
+    if not columns.is_unique:
+        raise ValueError("target_seeded requires unique feature columns.")
+    if initial_features is None or isinstance(initial_features, (str, bytes)):
+        raise ValueError("target_seeded requires a sequence of initial_features.")
+    names = tuple(initial_features)
+    if (
+        len(names) != target_k
+        or any(not isinstance(name, str) or not name for name in names)
+        or len(set(names)) != target_k
+        or not all(name in columns for name in names)
+    ):
+        raise ValueError("initial_features must contain target_k distinct feature names from X.")
+    return columns.isin(names)
+
+
 def _update_top_solutions(
     existing: list[GASolution],
     candidate: GASolution,
@@ -614,8 +696,15 @@ def _sha256_json(value: Any) -> str:
     return hashlib.sha256(_canonical_json(value).encode("utf-8")).hexdigest()
 
 
-def _config_fingerprint(config: GAConfig) -> str:
+def _config_fingerprint(config: GAConfig, initial_mask_sha256: str | None = None) -> str:
     values = asdict(config)
+    if config.search_mode != "stable_core":
+        values = {k: v for k, v in values.items() if not k.startswith("stability_")}
+    if config.search_mode == "standard":
+        # Keep previously written checkpoints resumable.
+        values.pop("search_mode")
+    if initial_mask_sha256 is not None:
+        values["initial_mask_sha256"] = initial_mask_sha256
     for non_scientific_field in (
         "checkpoint_dir",
         "resume_from_checkpoint",
@@ -749,6 +838,7 @@ def _resume_context(
     target_k: int,
     config: GAConfig,
     backend: _RFBackend,
+    initial_mask_sha256: str | None = None,
 ) -> dict[str, Any]:
     feature_names = [str(item) for item in X.columns]
     return {
@@ -759,7 +849,9 @@ def _resume_context(
         "target_k": int(target_k),
         "requested_backend": config.backend,
         "actual_backend": backend.name,
-        "configuration_sha256": _config_fingerprint(config),
+        "configuration_sha256": _config_fingerprint(config, initial_mask_sha256),
+        "search_mode": config.search_mode,
+        "initial_mask_sha256": initial_mask_sha256,
         "candidate_universe_sha256": _feature_fingerprint(feature_names),
         "input_sha256": _input_fingerprint(X, y),
         "feature_names": feature_names,
@@ -810,6 +902,8 @@ def _write_resume_checkpoint(
             "software_version",
             "artifact_schema_version",
             "configuration_sha256",
+            "search_mode",
+            "initial_mask_sha256",
             "candidate_universe_sha256",
             "input_sha256",
             "run_id",
@@ -994,11 +1088,18 @@ def run_genetic_rf(
     target_k: int,
     name: str = "ga_rf",
     config: GAConfig | None = None,
+    *,
+    initial_features: Sequence[str] | None = None,
 ) -> GeneticRFResult:
     """Run GA-RF on a fixed candidate feature space.
 
     target_k is supplied by RFECV. Users tune GA behavior through GAConfig, but
     the target feature count remains model-derived by design.
+    The experimental target modes initialize at that size while retaining
+    soft size penalties. Only target_seeded takes initial_features, the
+    RFECV subset at target_k, as one starting chromosome per run.
+    In stable_core mode only the free coordinates evolve. The core and
+    overlap score are estimated once from the development rows provided.
     """
 
     config = config or GAConfig()
@@ -1006,6 +1107,9 @@ def run_genetic_rf(
     problem_type = infer_problem_type(y)
     if target_k < 1 or target_k > X.shape[1]:
         raise ValueError("target_k must be between 1 and the number of candidate features.")
+    initial_mask = _search_seed(config, X.columns, target_k, initial_features)
+    initial_mask_sha256 = _stable_mask_hash(initial_mask) if initial_mask is not None else None
+    mutate = _mutate if config.search_mode == "standard" else _mutate_target
     if config.elitism_count < 1 or config.elitism_count >= config.population_size:
         raise ValueError("elitism_count must be >= 1 and smaller than population_size.")
     if config.fitness_mode not in {
@@ -1023,6 +1127,26 @@ def run_genetic_rf(
     if config.minimum_unique_masks_warning < 1:
         raise ValueError("minimum_unique_masks_warning must be at least 1.")
 
+    profile = None
+    if config.search_mode == "stable_core":
+        if config.fitness_mode != "untruncated_shifted_linear":
+            raise ValueError("stable_core requires fitness_mode='untruncated_shifted_linear'.")
+        if not all(isinstance(name, str) and name for name in X.columns):
+            raise ValueError("stable_core needs named columns. Use X.rename(columns=str).")
+        _, counts = np.unique(y.to_numpy(), return_counts=True)
+        if config.cv_folds < 2 or counts.min() < config.cv_folds:
+            raise ValueError("stable_core needs at least cv_folds samples in every class.")
+        for weight in (config.size_penalty_lambda, config.stability_weight):
+            if not np.isfinite(weight) or weight < 0:
+                raise ValueError("stable_core objective weights must be finite and nonnegative.")
+        profile = estimate_stability(
+            X, y, target_k, repeats=config.stability_repeats,
+            sample_fraction=config.stability_sample_fraction,
+            core_fraction=config.stability_core_fraction,
+            min_frequency=config.stability_min_frequency,
+            n_estimators=config.stability_trees, random_state=config.random_state,
+            n_jobs=config.n_jobs,
+        )
     backend = _resolve_backend(config)
     if backend.name == "gpu":
         X_np = X.to_numpy(dtype=np.float32)
@@ -1050,7 +1174,12 @@ def run_genetic_rf(
         target_k=target_k,
         config=config,
         backend=backend,
+        initial_mask_sha256=initial_mask_sha256,
     )
+    if profile is not None:
+        resume_context["configuration_sha256"] = _sha256_json({
+            "ga": resume_context["configuration_sha256"], "profile": profile.to_dict()
+        })
     resume_state: dict[str, Any] | None = None
     if config.resume_from_checkpoint:
         if checkpoint_dir is None:
@@ -1062,6 +1191,10 @@ def run_genetic_rf(
             expected_context=resume_context,
         )
         top_solutions = resume_state["top_solutions"]
+        if profile is not None:
+            restored = [s.mask for s in top_solutions] + resume_state["population"]
+            if any(not m[profile.core_mask].all() or not 1 <= m.sum() <= target_k for m in restored):
+                raise ValueError("Resume checkpoint violates stable_core feature constraints.")
         history_rows = resume_state["history_rows"]
         ga_warnings = resume_state["warnings"]
 
@@ -1075,12 +1208,17 @@ def run_genetic_rf(
                 flush=True,
             )
         rng = np.random.default_rng(config.random_state + run_id)
-        population = _initial_population(
-            config.population_size,
-            X.shape[1],
-            config.initial_off_ratio,
-            rng,
-        )
+        if profile is not None:
+            population = profile.initial_population(config.population_size, rng)
+        else:
+            population = _initial_population(
+                config.population_size,
+                X.shape[1],
+                config.initial_off_ratio,
+                rng,
+                target_k=None if config.search_mode == "standard" else target_k,
+                initial_mask=initial_mask,
+            )
         start_generation = 0
         if resume_state is not None and run_id == resume_state["run_id"]:
             start_generation = resume_state["next_generation"]
@@ -1095,6 +1233,11 @@ def run_genetic_rf(
                 ) from exc
 
         for generation in range(start_generation, config.n_generations):
+            if profile is not None and any(
+                not mask[profile.core_mask].all() or not 1 <= mask.sum() <= target_k
+                for mask in population
+            ):
+                raise ValueError("Invalid stable_core population: core or size constraint violated.")
             evaluation = _evaluate_population_detailed(
                 population,
                 X_np,
@@ -1104,6 +1247,7 @@ def run_genetic_rf(
                 config,
                 config.random_state + run_id * 10000 + generation * 100,
                 backend,
+                **({"profile": profile} if profile is not None else {}),
             )
             population = evaluation.population
             scores = evaluation.ranking_scores
@@ -1215,6 +1359,13 @@ def run_genetic_rf(
                     "generation_warning_count": len(generation_warnings),
                 }
             )
+            if profile is not None:
+                dice = profile.dice(best_mask)
+                history_rows[-1].update(
+                    expected_dice=dice, core_count=int(profile.core_mask.sum()),
+                    size_cost=config.size_penalty_lambda * int(best_mask.sum()) / target_k,
+                    instability_cost=config.stability_weight * (1.0 - dice),
+                )
             completed_generation = generation + 1
             if config.verbose and (
                 completed_generation % progress_interval == 0
@@ -1234,7 +1385,13 @@ def run_genetic_rf(
                 p1 = parents[idx]
                 p2 = parents[(idx + 1) % len(parents)]
                 for child in _crossover(p1, p2, config.crossover_rate, rng):
-                    children.append(_mutate(child, config.mutation_rate, rng))
+                    if profile is None:
+                        children.append(mutate(child, config.mutation_rate, rng))
+                    else:
+                        # Both parents contain the core, so crossover cannot remove it.
+                        free = ~profile.core_mask
+                        child[free] = mutate(child[free], config.mutation_rate, rng)
+                        children.append(profile.repair(child, rng))
 
             population = elites
             for child in children:
@@ -1311,6 +1468,13 @@ def run_genetic_rf(
             "mutation_rate": config.mutation_rate,
             "elitism_count": config.elitism_count,
             "initial_off_ratio": config.initial_off_ratio,
+            "search_mode": config.search_mode,
+            "initial_mask_sha256": initial_mask_sha256,
+            **({"stability": profile.to_dict(),
+                "stability_weight": config.stability_weight,
+                "objective": "base_score - size_penalty_lambda * m/k - stability_weight * (1 - expected_dice)",
+                "expected_dice_by_run": {str(s.run_id): profile.dice(s.mask) for s in top_solutions},
+            } if profile is not None else {}),
             "size_penalty_lambda": config.size_penalty_lambda,
             "fitness_mode": config.fitness_mode,
             "sampling_epsilon": config.sampling_epsilon,
