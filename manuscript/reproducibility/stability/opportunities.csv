@@ -1,0 +1,4 @@
+category,banks,change,diff_unique,restored,diff_mode,diff_intersection,diff_start,diff_exact,all_identical
+eligible_duplicates,151,109,86,84,2,0,42,0,0
+no_duplicates,237,44,0,0,44,0,217,1,0
+single,212,0,0,0,0,0,92,0,115

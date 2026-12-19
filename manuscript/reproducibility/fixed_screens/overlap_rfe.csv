@@ -1,0 +1,13 @@
+cohort,branch,n_train,n_test,matched_n,jaccard_sets,identical_members,identical_order
+ADNI,svm_l1,532,133,8,0.7777777777777778,False,False
+ADNI,xgboost,532,133,8,0.7777777777777778,False,False
+ADNI,boruta_rf,532,133,8,0.45454545454545453,False,False
+CGGA,svm_l1,214,92,8,0.3333333333333333,False,False
+CGGA,xgboost,214,92,8,0.6,False,False
+CGGA,boruta_rf,214,92,8,0.45454545454545453,False,False
+VGH_full,svm_l1,137,60,6,0.5,False,False
+VGH_full,xgboost,137,60,8,0.3333333333333333,False,False
+VGH_full,boruta_rf,137,60,7,0.5555555555555556,False,False
+VGH_stable,svm_l1,137,60,8,0.3333333333333333,False,False
+VGH_stable,xgboost,137,60,6,0.2,False,False
+VGH_stable,boruta_rf,137,60,6,1.0,True,True

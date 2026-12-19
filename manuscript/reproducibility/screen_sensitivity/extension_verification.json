@@ -1,0 +1,50 @@
+{
+  "inputs": "c72d32bdb21bc8c24b7ef90a26a7c1050f1497701dd0b3f106b60d9e7b248eab",
+  "lock": "f5b18c572e22e162efb3c3a3357931487c1c0038ad30e3847186d06de67c2272",
+  "aggregate": "3605620e02751eae4453f33b080f2d90d7a2ceb89523cfa193b6f96d2a239bc5",
+  "replayed_vectors": 72,
+  "paired_draws": 2000,
+  "sklearn_checks": 135,
+  "final_fits": 180,
+  "completed": "2026-12-12T18:04:16+00:00",
+  "search_runs": 2730,
+  "design": {
+    "budgets": [
+      [
+        32,
+        40
+      ],
+      [
+        64,
+        20
+      ],
+      [
+        64,
+        32
+      ]
+    ],
+    "arms": [
+      "ga",
+      "uniform"
+    ],
+    "run_seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "sources": {
+      "extend_budget.py": "6a4e83c3eb54adffdbfbcc4fa6507b4e918de12595b3b4ea7c7bb9ebbf38ede7",
+      "choose.py": "83318839a486e3323814af5d7f7a32b16d47da75a8e75978a0d97f65b86721f9",
+      "evaluate_caps.py": "5224da83f54190fd4fe4b6a1384120b0c9d09c350103cad6add3edfb215620c3",
+      "choice_lock.json": "c2e6cb58cd26f6e720c27dfe4c43f1360a059338add781ebe0f40745a2b2aee9",
+      "landscape_lock.json": "952eb2337b7aabf6c280a1299e0cd8c4abf2b38b0a64a1acd8d55e33e2b569eb",
+      "design.json": "535bd6291dc07d34175625428e9378653dd3c865f7fc31fc16051edbaac55d40",
+      "evaluation_lock.json": "0a669c51a3eba3352ced53d13efce788dd4fe459b1e70615444d6980bf686994"
+    },
+    "scope": "Post hoc. Same precomputed training-only swap scores, masked until visit. Paired against uniform and old 32x20. 64x32 is a deterministic enumeration check."
+  },
+  "checked_auc_values": 144072,
+  "archive_digest": "2f3da165d1f2dfed0466e01c2c0db53d8afb934a14b5c79bc3ea9bcb3a6697f3"
+}
