@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this package, please cite the software and its associated manuscript when available."
 title: "WrapEvoFS: Auditable Stochastic Feature Compression under Development-CV Regret Constraints"
 type: software
-version: "0.4.0"
+version: "0.4.1"
 authors:
   - family-names: "Park"
     given-names: "Junseo"

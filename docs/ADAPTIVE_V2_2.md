@@ -28,6 +28,16 @@ Supply a finite numeric DataFrame with unique nonempty string column names and a
 4. If mean absolute pairwise correlation reaches 0.50, search single replacements for the most correlated pair and favor lower redundancy within tolerance. Otherwise, below 0.35 training agreement use variable-size NSGA-II with half the core protected. At or above 0.55 agreement and 0.90 AUROC retain the prefix. In remaining cases exchange one feature outside the protected core of four. All proposals compete against the prefix. Default search uses four individuals and three generations for each of five random seeds. These thresholds and budgets are exploratory.
 5. Rescore the five retained slots under shared three-fold CV using 64-tree forests and random seed 342. Repeated masks remain in the bank. They can increase within-bank agreement. The reported representative maximizes mean Jaccard within 0.01 of the best rescored AUROC, with the existing deterministic tie rules. This tolerance applies only to the development bank. It gives no guarantee about performance on unseen samples.
 
+## Which panel wins a tie?
+
+Starting with version 0.4.1, the constrained rule forms each
+Jaccard ratio from integer intersection and union counts. It compares the
+exact arithmetic mean over other eligible runs. The audit stores a floating
+representation. Equal means are resolved by higher development score,
+smaller panel and stable mask hash, in that order. The lowest run ID is
+used solely to label the source when equivalent records remain. A single
+eligible run wins without a comparison. The legacy top-k rule is unchanged.
+
 ## Audit record
 
 `adaptive.json` records training groups, refitted masks, initial prefixes, evaluated subsets, Pareto frontier, per-seed histories, five candidate slots, four locking decisions and the final selected feature names. Discovery hashes use the ordered representatives. Locking uses the full ordered screened columns. The four discovery objectives are AUROC, feature count, training agreement and redundancy. The representative can differ from every named Pareto choice because it uses a separate scoring pass. Preserve the original input column order for replay.

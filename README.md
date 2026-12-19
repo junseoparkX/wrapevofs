@@ -5,7 +5,15 @@
 [![CI](https://github.com/junseoparkX/wrapevofs-package/actions/workflows/ci.yml/badge.svg)](https://github.com/junseoparkX/wrapevofs-package/actions/workflows/ci.yml)
 [![License](https://img.shields.io/pypi/l/wrapevofs.svg)](LICENSE)
 
-WrapEvoFS selects a feature panel for binary or multiclass tabular classification and records how the panel was chosen. The default workflow combines screening, RFECV size guidance, repeated genetic searches and representative locking. Package 0.4.0 also provides the experimental **v2.2 adaptive search**, which chooses an initial panel from correlated feature groups without an RFECV size target. Both procedures use development data for selection and locking.
+WrapEvoFS selects a feature panel for binary or multiclass tabular classification and records how the panel was chosen. The default workflow combines screening, RFECV size guidance, repeated genetic searches and representative locking. The package also provides the experimental **v2.2 adaptive search**, which chooses an initial panel from correlated feature groups without an RFECV size target. Both procedures use development data for selection and locking.
+
+## Manuscript and reproducibility materials
+
+The [current manuscript and reproducibility materials](https://github.com/junseoparkX/wrapevofs-package/tree/main/manuscript) accompany the revised manuscript. They document how to replay the selection decisions and distinguish public aggregate results from analyses that require controlled inputs.
+
+The [historical archive](https://github.com/junseoparkX/wrapevofs-manuscript-reproducibility) covers the earlier study. Use the version recorded for each analysis when replaying it. The manuscript materials are maintained on GitHub separately from the Python distributions.
+
+## Reference workflow
 
 [![Figure 1. WrapEvoFS development-only selection and representative-locking workflow](https://raw.githubusercontent.com/junseoparkX/wrapevofs-package/main/.github/assets/figure-1-workflow.png)](https://github.com/junseoparkX/wrapevofs-package/blob/main/.github/assets/figure-1-workflow.pdf)
 
@@ -31,13 +39,13 @@ WrapEvoFS supports Python 3.10–3.12. Install the latest public release from
 python -m pip install wrapevofs
 ```
 
-To install the version that introduces the v2.2 research procedure:
+To pin the release with exact Jaccard tie handling for regret-constrained locking, run
 
 ```bash
-python -m pip install wrapevofs==0.4.0
+python -m pip install wrapevofs==0.4.1
 ```
 
-The earlier reference release remains available for reproducing archived analyses:
+The v2.2 adaptive search first appeared in version 0.4.0. For historical replays, use the version recorded with the original analysis. For example, to install the earlier 0.2.0 reference release, run
 
 ```bash
 python -m pip install wrapevofs==0.2.0
@@ -127,7 +135,7 @@ starting a new search.
 
 ## Regret-constrained representative locking
 
-For larger-is-better development scores, candidate regret is the gap from the highest candidate score. The recommended absolute rule first retains only candidates with regret at most the configured tolerance, then selects the candidate with greatest mean Jaccard similarity to the eligible pool. Ties are resolved by higher locking score, smaller feature count, and the stable hash of the canonical mask. The selected candidate therefore always satisfies the configured empirical score-gap constraint. This is an empirical development-score guarantee, not a guarantee of expected predictive risk or external validity.
+For larger-is-better development scores, candidate regret is the gap from the highest candidate score. The recommended absolute rule first retains only candidates with regret at most the configured tolerance, then selects the candidate with greatest mean Jaccard similarity to the eligible pool. Version 0.4.1 compares exact fractions formed from intersection and union counts. Equal means are resolved by higher locking score, smaller feature count and the stable hash of the canonical mask. The audit stores numerical means as floats. The score-gap constraint applies only to the development scores. Assess the selected panel separately on held-out data.
 
 See [`configs/recommended_regret_constrained.yaml`](configs/recommended_regret_constrained.yaml) for the recommended new-analysis settings. Archived configurations preserve the legacy zero-truncated objective and top-k medoid behavior when those modes are selected.
 
@@ -177,7 +185,7 @@ The continuous-integration workflow tests Python 3.10, 3.11, and 3.12, builds th
 
 ## Citation
 
-Citation metadata are provided in [`CITATION.cff`](CITATION.cff). Please cite the associated manuscript when it becomes available.
+See [CITATION.cff](https://github.com/junseoparkX/wrapevofs-package/blob/main/CITATION.cff) for software citation metadata. Cite the associated manuscript when available, and identify the study revision and package version used.
 
 ## License
 

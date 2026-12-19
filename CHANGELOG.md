@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.1 - 2026-12-19
+
+- Use exact rational Jaccard means to rank eligible runs under
+  `regret_constrained_medoid`. Floating-point addition could previously
+  separate mathematical ties before development scores were compared.
+- Preserve multiplicity, singleton handling, score eligibility, audit
+  formats and the legacy top-k policy. A tied representative may change.
+- Add regression tests for two five-panel examples in every input order
+  and for repeated, excluded and singleton candidates.
+
 ## 0.4.0 - 2026-12-11
 
 - Added the experimental WrapEvoFS v2.2 research procedure through the

@@ -1,5 +1,19 @@
 # Reproducibility
 
+## Replaying constrained locks across versions
+
+Version 0.4.1 ranks eligible candidates by exact rational mean
+Jaccard similarity. Earlier versions sorted floating-point means and could
+break a true tie by rounding. Use the archived software version for a
+historical replay. Record the version and retain both results if the choice
+changes after updating. Recompute downstream evaluations where a selected
+mask changes. A singleton has no peer mean. Each eligible duplicate still
+casts one vote. Score eligibility and legacy top-k ranking are unchanged.
+
+For a focused regression run, execute `python -m pytest -q tests/test_exact_locking.py`.
+Two five-panel cases cover all 120 input orders each. Other cases cover
+eligible and excluded duplicates and a single eligible run.
+
 ## Environment
 
 WrapEvoFS supports Python 3.10–3.12. Create an isolated environment and install the package with its test tools:
