@@ -1,0 +1,5 @@
+analysis,n_features,evaluator,balanced_accuracy,balanced_accuracy_95CI,macro_f1,macro_f1_95CI,macro_ovr_auroc,macro_ovr_auroc_95CI
+Full Bayesian model (Figure 3),7411,Bayesian posterior mean,0.485,Not reported in Table 3,0.433,Not reported in Table 3,0.78,Not reported in Table 3
+Restricted Laplace Bayesian model,81,Bayesian_posterior_mean,0.5478996181123841,"[0.468, 0.628]",0.551201771030993,"[0.461, 0.638]",0.8029174597086316,"[0.744, 0.856]"
+Candidate-union random forest,81,Common_fixed_RF,0.5720767412256774,"[0.495, 0.649]",0.5742244686343247,"[0.478, 0.659]",0.7879011613029873,"[0.734, 0.840]"
+STABL random forest,8,Common_fixed_RF,0.4676486633933441,"[0.395, 0.545]",0.465443418150431,"[0.383, 0.545]",0.7058963819308804,"[0.639, 0.768]"

@@ -1,0 +1,5 @@
+analysis,or_threshold,log_odds_threshold,blip_q,n_selected,n_prot_selected,n_metab_selected,overlap_features_retained,overlap_features_total
+primary,1.1,0.0953101798043249,0.2,81,77,4,5,5
+stricter_fdr,1.1,0.0953101798043249,0.1,47,44,3,5,5
+smaller_effect,1.05,0.048790164169432,0.2,81,77,4,5,5
+larger_effect,1.2,0.1823215567939546,0.2,32,30,2,4,5

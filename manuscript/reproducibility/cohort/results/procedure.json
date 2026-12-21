@@ -1,0 +1,71 @@
+{
+  "agreement": {
+    "repeat_1": {
+      "start": 0.33706293706293705,
+      "run": 0.3334145854145854,
+      "rfe": 0.36705960705960705,
+      "rfe_minus_start": 0.029996669996669997
+    },
+    "repeat_2": {
+      "start": 0.36317016317016315,
+      "run": 0.33322677322677324,
+      "rfe": 0.3594405594405594,
+      "rfe_minus_start": -0.0037296037296037296
+    },
+    "cv": {
+      "start": 0.35011655011655013,
+      "run": 0.3333206793206793,
+      "rfe": 0.36325008325008323,
+      "rfe_minus_start": 0.013133533133533134
+    },
+    "hospital": {
+      "start": 0.4084848484848485,
+      "run": 0.3662284382284382,
+      "rfe": 0.37156177156177156,
+      "rfe_minus_start": -0.036923076923076927
+    }
+  },
+  "auroc": {
+    "start": "0.8771571828358209",
+    "run": "0.8802151352611942",
+    "rfe": "0.8775069962686568"
+  },
+  "margin": "0.001",
+  "required_gain": "0.01",
+  "examples": {
+    "0.875": {
+      "status": {
+        "start": "pass",
+        "run": "pass",
+        "rfe": "pass"
+      },
+      "highest_mean": "rfe",
+      "repeated_gain": "start"
+    },
+    "0.879": {
+      "status": {
+        "start": "fail",
+        "run": "pass",
+        "rfe": "fail"
+      },
+      "highest_mean": "run",
+      "repeated_gain": "run"
+    },
+    "0.880": {
+      "status": {
+        "start": "fail",
+        "run": "hold",
+        "rfe": "fail"
+      },
+      "highest_mean": "defer",
+      "repeated_gain": "defer"
+    }
+  },
+  "final_proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+  ]
+}

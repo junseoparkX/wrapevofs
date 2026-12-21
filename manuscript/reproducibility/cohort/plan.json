@@ -1,0 +1,49 @@
+{
+  "purpose": "Independent replication of a selection procedure on recorded oestrogen receptor status. No transfer of a fitted panel or patient model. Dataset choice based on ER metadata and availability, before running the protocol.",
+  "dataset": "GSE7390",
+  "endpoint": "Recorded ER positive versus negative. Exclude unknown/ambiguous records or nonunique specimens. Use all eligible observations in accession order.",
+  "outer_splits": [
+    20261219,
+    20261220
+  ],
+  "folds": 5,
+  "features": "Average within-sample ranks divided by profile length; filter constants and rank by ANOVA F on outer training samples alone. Stable ties by input order.",
+  "screen": 60,
+  "k": 8,
+  "core": 4,
+  "grouping": "Absolute Spearman complete linkage .90; 20 stratified 80% refits of 48-tree forests. Fixed size 8 and top four protected. Force both exchange operators independent of adaptive branch. Fail if infeasible.",
+  "development": "Shared three-fold search CV, seed 42, 24-tree forests seeded 42 through 44. Cap 4 individuals x 3 generations (12 distinct exchanges plus start). Pareto band choice, gap <=.01. Retain the start in both arms.",
+  "operators": [
+    "single",
+    "double"
+  ],
+  "first_seeds": [
+    10001,
+    10006,
+    10011,
+    10016,
+    10021,
+    10026,
+    10031,
+    10036,
+    10041,
+    10046,
+    10051,
+    10056,
+    10061,
+    10066,
+    10071,
+    10076,
+    10081,
+    10086,
+    10091,
+    10096
+  ],
+  "runs": 5,
+  "rescore": "64-tree random forest, 3-fold stratified development scores, seed 342. Tolerance .01. Each run contributes to the exact Jaccard medoid. Unique masks contribute to distinct-panel medoid. Resolve equal frequencies by higher mean development AUROC, remaining ties by mask hash. Identical candidate bank for all four choices.",
+  "controls": "Original grouped 8, RF-RFE 8 (64 trees seed 42 step 5), all 60 screened probes.",
+  "primary": "Single exchange: mean number of replacements per pair for run voting minus the most frequent eligible panel (mode). Negative values favour run voting. Average over 190 pairs within each training split then over 10 splits. Do not treat pairs as independent.",
+  "secondary": "Same contrast under double exchange, comparison with highest score and one per panel, exact matches, Jaccard across search banks and training folds, discrimination. Compare double minus single. Report both directions and all ties without selecting a winner by test AUROC.",
+  "evaluation": "Freeze all choices before scoring. Balanced forest of 500 trees, max depth 12, min leaf 2, seed 51100. Pool out-of-fold scores within each repeat and schedule, average AUROCs across schedules and repeats. 2000 paired stratified bootstrap draws shared across methods and fitted predictions, conditional on fits. No confirmatory inference for descriptive repeats.",
+  "bootstrap_seed": 20261221
+}

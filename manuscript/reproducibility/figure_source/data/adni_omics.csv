@@ -1,0 +1,11 @@
+branch,variant,modality,count
+boruta_rf,direct,PROT,48
+boruta_rf,medoid,PROT,27
+svm_l1,direct,METAB,7
+svm_l1,direct,PROT,56
+svm_l1,medoid,METAB,1
+svm_l1,medoid,PROT,28
+xgboost,direct,METAB,4
+xgboost,direct,PROT,96
+xgboost,medoid,METAB,1
+xgboost,medoid,PROT,29
