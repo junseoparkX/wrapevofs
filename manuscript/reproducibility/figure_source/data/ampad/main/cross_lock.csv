@@ -1,0 +1,5 @@
+candidate_bank,locking_rule,conditions,mean_selected_count,mean_locking_score,mean_distinct_masks,mean_selected_regret,maximum_selected_regret,conditions_with_both_rules,selected_mask_changes_between_rules
+original_objective,original_top_three,24,24.541666666666668,0.8484789169279732,5.0,0.004196361341311072,0.015128740233205096,24,10
+original_objective,regret_constrained,24,24.416666666666668,0.8510914719248159,5.0,0.0015838063444685256,0.009538838644796654,24,10
+updated_objective,original_top_three,12,7.75,0.8353284079419897,2.4166666666666665,0.003230814497177298,0.01907736979497643,12,3
+updated_objective,regret_constrained,12,7.75,0.8385592224391671,2.4166666666666665,0.0,0.0,12,3

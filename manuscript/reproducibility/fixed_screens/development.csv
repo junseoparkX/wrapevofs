@@ -1,0 +1,13 @@
+task,mode,eligible,lock_id,best_id,n_train,screen_n,groups,seed_n,adaptive_n,rfecv_n,rfecv_cap_n,unique_n,jaccard,score,regret,changed_vs_best,changed_vs_seed
+ADNI__svm_l1,exchange,1,3,3,532,63,62,8,8,63,29,3,0.8266666666666665,0.7913852035388332,0.0,False,True
+ADNI__xgboost,exchange,5,0,0,532,100,100,8,8,43,30,1,1.0,0.7712824862727136,0.0,False,False
+ADNI__boruta_rf,exchange,5,0,0,532,48,43,8,8,44,27,5,0.7066666666666667,0.7951791291837598,0.0,False,False
+CGGA__svm_l1,exchange,1,0,0,214,35,35,8,8,35,15,2,0.9111111111111111,0.8146604587781058,0.0,False,True
+CGGA__xgboost,exchange,5,0,0,214,70,70,8,8,63,20,1,1.0,0.8474161135925842,0.0,False,False
+CGGA__boruta_rf,exchange,5,0,0,214,26,26,8,8,25,9,1,1.0,0.8118029794500382,0.0,False,False
+RADIOMICS__full_1781__svm_l1,exchange,5,0,0,137,214,157,6,6,8,8,1,1.0,0.7557577070247636,0.0,False,False
+RADIOMICS__full_1781__xgboost,exchange,1,4,4,137,100,89,8,8,45,16,5,0.6355555555555555,0.7352537722908092,0.0,False,True
+RADIOMICS__full_1781__boruta_rf,exchange,5,0,0,137,10,10,7,7,10,10,1,1.0,0.7135224893509493,0.0,False,True
+RADIOMICS__stable_1346__svm_l1,expand,5,2,0,137,201,137,8,8,173,3,2,0.8666666666666666,0.6746444300050537,0.008663634394628583,True,True
+RADIOMICS__stable_1346__xgboost,expand,2,0,0,137,100,85,8,6,67,6,3,0.7699999999999999,0.7339903256082593,0.0,False,True
+RADIOMICS__stable_1346__boruta_rf,exchange,5,0,0,137,6,6,6,6,6,6,1,1.0,0.6779293913796839,0.0,False,False

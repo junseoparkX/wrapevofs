@@ -1,0 +1,61 @@
+Center,Branch,Run,Panel,Eligible,SelectedPanel
+Emory,SVM-L1,1,A,True,False
+Emory,SVM-L1,2,B,True,True
+Emory,SVM-L1,3,B,True,True
+Emory,SVM-L1,4,B,True,True
+Emory,SVM-L1,5,B,True,True
+Emory,XGBoost,1,A,True,True
+Emory,XGBoost,2,A,True,True
+Emory,XGBoost,3,A,True,True
+Emory,XGBoost,4,A,True,True
+Emory,XGBoost,5,A,True,True
+Emory,Boruta-RF,1,A,True,True
+Emory,Boruta-RF,2,A,True,True
+Emory,Boruta-RF,3,A,True,True
+Emory,Boruta-RF,4,A,True,True
+Emory,Boruta-RF,5,A,True,True
+Mayo,SVM-L1,1,A,False,False
+Mayo,SVM-L1,2,B,False,False
+Mayo,SVM-L1,3,A,False,False
+Mayo,SVM-L1,4,A,False,False
+Mayo,SVM-L1,5,C,True,True
+Mayo,XGBoost,1,A,False,False
+Mayo,XGBoost,2,A,False,False
+Mayo,XGBoost,3,B,True,True
+Mayo,XGBoost,4,A,False,False
+Mayo,XGBoost,5,A,False,False
+Mayo,Boruta-RF,1,A,True,True
+Mayo,Boruta-RF,2,A,True,True
+Mayo,Boruta-RF,3,A,True,True
+Mayo,Boruta-RF,4,A,True,True
+Mayo,Boruta-RF,5,A,True,True
+Mount Sinai,SVM-L1,1,A,True,True
+Mount Sinai,SVM-L1,2,A,True,True
+Mount Sinai,SVM-L1,3,A,True,True
+Mount Sinai,SVM-L1,4,B,True,False
+Mount Sinai,SVM-L1,5,A,True,True
+Mount Sinai,XGBoost,1,A,True,True
+Mount Sinai,XGBoost,2,A,True,True
+Mount Sinai,XGBoost,3,A,True,True
+Mount Sinai,XGBoost,4,A,True,True
+Mount Sinai,XGBoost,5,A,True,True
+Mount Sinai,Boruta-RF,1,A,True,True
+Mount Sinai,Boruta-RF,2,A,True,True
+Mount Sinai,Boruta-RF,3,A,True,True
+Mount Sinai,Boruta-RF,4,A,True,True
+Mount Sinai,Boruta-RF,5,A,True,True
+Rush,SVM-L1,1,A,False,False
+Rush,SVM-L1,2,B,True,False
+Rush,SVM-L1,3,C,False,False
+Rush,SVM-L1,4,D,True,False
+Rush,SVM-L1,5,E,True,True
+Rush,XGBoost,1,A,True,False
+Rush,XGBoost,2,B,True,False
+Rush,XGBoost,3,C,True,True
+Rush,XGBoost,4,D,True,False
+Rush,XGBoost,5,E,True,False
+Rush,Boruta-RF,1,A,False,False
+Rush,Boruta-RF,2,B,False,False
+Rush,Boruta-RF,3,C,True,True
+Rush,Boruta-RF,4,D,True,False
+Rush,Boruta-RF,5,E,False,False

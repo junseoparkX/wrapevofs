@@ -1,0 +1,371 @@
+﻿Figure,Comparison,Measure,Estimate,Lower_95,Upper_95,Interval,Source
+S7a,svm_l1 | direct | macro_ovr_auroc,estimate,0.8392508823365009,0.8197160998817328,0.8593324618699922,Confidence,tcga_auroc.csv
+S7a,svm_l1 | rfecv_only | macro_ovr_auroc,estimate,0.8368204093937865,0.8169792711184347,0.8570845212566094,Confidence,tcga_auroc.csv
+S7a,svm_l1 | highest_locking_score | macro_ovr_auroc,estimate,0.8313536874795452,0.8121091255712237,0.8502363638191568,Confidence,tcga_auroc.csv
+S7a,svm_l1 | legacy_top3_medoid | macro_ovr_auroc,estimate,0.831238338642702,0.8117706953438528,0.8502160092288801,Confidence,tcga_auroc.csv
+S7a,svm_l1 | unrestricted_medoid | macro_ovr_auroc,estimate,0.8303039810621922,0.8108894114782049,0.8491983859238403,Confidence,tcga_auroc.csv
+S7a,svm_l1 | regret_constrained_medoid | macro_ovr_auroc,estimate,0.8310249268949272,0.8114470703487962,0.8495208592085882,Confidence,tcga_auroc.csv
+S7a,xgboost | direct | macro_ovr_auroc,estimate,0.8330181402641644,0.8128292894823755,0.8530586668460832,Confidence,tcga_auroc.csv
+S7a,xgboost | rfecv_only | macro_ovr_auroc,estimate,0.8267546903742444,0.807511738288794,0.8465120520917211,Confidence,tcga_auroc.csv
+S7a,xgboost | highest_locking_score | macro_ovr_auroc,estimate,0.8217343263617372,0.8030435751643905,0.8405342560809747,Confidence,tcga_auroc.csv
+S7a,xgboost | legacy_top3_medoid | macro_ovr_auroc,estimate,0.8211360872526329,0.8019337406239444,0.8403302359833906,Confidence,tcga_auroc.csv
+S7a,xgboost | unrestricted_medoid | macro_ovr_auroc,estimate,0.8220516985356798,0.8020673818476759,0.8410350436562766,Confidence,tcga_auroc.csv
+S7a,xgboost | regret_constrained_medoid | macro_ovr_auroc,estimate,0.8226298760254482,0.8031721118661279,0.8417815338418002,Confidence,tcga_auroc.csv
+S7a,boruta_rf | direct | macro_ovr_auroc,estimate,0.8398306257693149,0.8210843555960682,0.8596289270184416,Confidence,tcga_auroc.csv
+S7a,boruta_rf | rfecv_only | macro_ovr_auroc,estimate,0.824235437244818,0.8049091819715828,0.8437110249045742,Confidence,tcga_auroc.csv
+S7a,boruta_rf | highest_locking_score | macro_ovr_auroc,estimate,0.8245837001381598,0.8029708325187414,0.8453107104381894,Confidence,tcga_auroc.csv
+S7a,boruta_rf | legacy_top3_medoid | macro_ovr_auroc,estimate,0.822993318695036,0.8015093453917254,0.8437080139212266,Confidence,tcga_auroc.csv
+S7a,boruta_rf | unrestricted_medoid | macro_ovr_auroc,estimate,0.8241390885129587,0.8025879625662169,0.8450243687131124,Confidence,tcga_auroc.csv
+S7a,boruta_rf | regret_constrained_medoid | macro_ovr_auroc,estimate,0.826036836775356,0.8047690167657168,0.8468258551936328,Confidence,tcga_auroc.csv
+S7b,svm_l1 | regret_constrained_medoid | direct | macro_ovr_auroc,difference,-0.008225955441573674,-0.02387198373330212,0.0062619772853328365,Confidence,tcga_paired.csv
+S7b,svm_l1 | regret_constrained_medoid | rfecv_only | macro_ovr_auroc,difference,-0.005795482498859306,-0.016696708204184094,0.004999094007988142,Confidence,tcga_paired.csv
+S7b,svm_l1 | regret_constrained_medoid | highest_locking_score | macro_ovr_auroc,difference,-0.00032876058461794866,-0.0048035929545931,0.004002147358637242,Confidence,tcga_paired.csv
+S7b,svm_l1 | regret_constrained_medoid | legacy_top3_medoid | macro_ovr_auroc,difference,-0.00021341174777478322,-0.00207480676730864,0.0016428375237047621,Confidence,tcga_paired.csv
+S7b,svm_l1 | regret_constrained_medoid | unrestricted_medoid | macro_ovr_auroc,difference,0.000720945832735076,-0.004816960770863668,0.006282016893000334,Confidence,tcga_paired.csv
+S7b,xgboost | regret_constrained_medoid | direct | macro_ovr_auroc,difference,-0.010388264238716194,-0.0222254616236017,0.003074936518863388,Confidence,tcga_paired.csv
+S7b,xgboost | regret_constrained_medoid | rfecv_only | macro_ovr_auroc,difference,-0.004124814348796191,-0.014396187549443287,0.0062791129417769645,Confidence,tcga_paired.csv
+S7b,xgboost | regret_constrained_medoid | highest_locking_score | macro_ovr_auroc,difference,0.0008955496637110816,-0.0035892842536368098,0.005369229961193808,Confidence,tcga_paired.csv
+S7b,xgboost | regret_constrained_medoid | legacy_top3_medoid | macro_ovr_auroc,difference,0.0014937887728153632,-0.0025192248311762034,0.005977980651097503,Confidence,tcga_paired.csv
+S7b,xgboost | regret_constrained_medoid | unrestricted_medoid | macro_ovr_auroc,difference,0.0005781774897684056,-0.004201570024568693,0.005272372278683242,Confidence,tcga_paired.csv
+S7b,boruta_rf | regret_constrained_medoid | direct | macro_ovr_auroc,difference,-0.013793788993958889,-0.029998209085194412,0.000610305582014203,Confidence,tcga_paired.csv
+S7b,boruta_rf | regret_constrained_medoid | rfecv_only | macro_ovr_auroc,difference,0.0018013995305380393,-0.0071862875762641635,0.0108140393175203,Confidence,tcga_paired.csv
+S7b,boruta_rf | regret_constrained_medoid | highest_locking_score | macro_ovr_auroc,difference,0.0014531366371961507,-0.0016234609302083508,0.004589304619880419,Confidence,tcga_paired.csv
+S7b,boruta_rf | regret_constrained_medoid | legacy_top3_medoid | macro_ovr_auroc,difference,0.0030435180803199957,-0.0009914609605178037,0.0070741809553097786,Confidence,tcga_paired.csv
+S7b,boruta_rf | regret_constrained_medoid | unrestricted_medoid | macro_ovr_auroc,difference,0.001897748262397303,-0.004235518528712526,0.00802481920007136,Confidence,tcga_paired.csv
+S8,svm_l1 | regret_constrained_medoid | macro_auprc,estimate,0.665891634184899,0.640394268902781,0.7004561419164262,Confidence,tcga_selectors.csv
+S8,svm_l1 | regret_constrained_medoid | balanced_accuracy,estimate,0.6566204760262914,0.6299331426053929,0.683743740456762,Confidence,tcga_selectors.csv
+S8,svm_l1 | elastic_net_native | macro_auprc,estimate,0.6830411333437123,0.6563850633651009,0.7190617389658425,Confidence,tcga_selectors.csv
+S8,svm_l1 | elastic_net_native | balanced_accuracy,estimate,0.6632131774672863,0.6343062100141746,0.6929099624564227,Confidence,tcga_selectors.csv
+S8,svm_l1 | elastic_net_matched | macro_auprc,estimate,0.6034475246266016,0.5846030076563332,0.631113612433506,Confidence,tcga_selectors.csv
+S8,svm_l1 | elastic_net_matched | balanced_accuracy,estimate,0.5848363078135519,0.557302400244088,0.6129465893356539,Confidence,tcga_selectors.csv
+S8,svm_l1 | stability_native | macro_auprc,estimate,0.6830330980939394,0.657246196570285,0.7181580293506794,Confidence,tcga_selectors.csv
+S8,svm_l1 | stability_native | balanced_accuracy,estimate,0.6589739274631816,0.6315753218020916,0.6857424741819494,Confidence,tcga_selectors.csv
+S8,svm_l1 | stability_matched | macro_auprc,estimate,0.611493486704797,0.5908386311047825,0.6402400803286382,Confidence,tcga_selectors.csv
+S8,svm_l1 | stability_matched | balanced_accuracy,estimate,0.5854966041122804,0.560206400742115,0.6117834156993449,Confidence,tcga_selectors.csv
+S8,xgboost | regret_constrained_medoid | macro_auprc,estimate,0.6483956272496718,0.6263228691718643,0.6796493560760124,Confidence,tcga_selectors.csv
+S8,xgboost | regret_constrained_medoid | balanced_accuracy,estimate,0.6637269388849667,0.6368104788174321,0.6925809772823048,Confidence,tcga_selectors.csv
+S8,xgboost | elastic_net_native | macro_auprc,estimate,0.6708776500611098,0.6459438217646404,0.7055935031973063,Confidence,tcga_selectors.csv
+S8,xgboost | elastic_net_native | balanced_accuracy,estimate,0.6636345849683397,0.6364198798988622,0.6908016969861154,Confidence,tcga_selectors.csv
+S8,xgboost | elastic_net_matched | macro_auprc,estimate,0.6477627976712914,0.6253865466735493,0.6779532073130162,Confidence,tcga_selectors.csv
+S8,xgboost | elastic_net_matched | balanced_accuracy,estimate,0.6452777732170905,0.6184053146600554,0.6708398699383212,Confidence,tcga_selectors.csv
+S8,xgboost | stability_native | macro_auprc,estimate,0.6552680230314252,0.6329357776792546,0.6881312753392683,Confidence,tcga_selectors.csv
+S8,xgboost | stability_native | balanced_accuracy,estimate,0.649873030467215,0.623946662534684,0.6768427411189737,Confidence,tcga_selectors.csv
+S8,xgboost | stability_matched | macro_auprc,estimate,0.6415342173112659,0.6188314669844738,0.6733293753089622,Confidence,tcga_selectors.csv
+S8,xgboost | stability_matched | balanced_accuracy,estimate,0.6304334203512458,0.6026601929991627,0.6570406281981819,Confidence,tcga_selectors.csv
+S8,boruta_rf | regret_constrained_medoid | macro_auprc,estimate,0.662345700281799,0.636743536189406,0.6972153270914071,Confidence,tcga_selectors.csv
+S8,boruta_rf | regret_constrained_medoid | balanced_accuracy,estimate,0.6745060775718172,0.6455543082075953,0.7028888168300305,Confidence,tcga_selectors.csv
+S8,boruta_rf | elastic_net_native | macro_auprc,estimate,0.673324713415306,0.6512098704700171,0.7060757304610338,Confidence,tcga_selectors.csv
+S8,boruta_rf | elastic_net_native | balanced_accuracy,estimate,0.6566887495142868,0.628268165673349,0.686324283333607,Confidence,tcga_selectors.csv
+S8,boruta_rf | elastic_net_matched | macro_auprc,estimate,0.6476862439274456,0.6274800239769117,0.6764383907285019,Confidence,tcga_selectors.csv
+S8,boruta_rf | elastic_net_matched | balanced_accuracy,estimate,0.6445605595415962,0.6180164259992009,0.671036323821564,Confidence,tcga_selectors.csv
+S8,boruta_rf | stability_native | macro_auprc,estimate,0.6692879525576096,0.6462842301752233,0.7003454951264716,Confidence,tcga_selectors.csv
+S8,boruta_rf | stability_native | balanced_accuracy,estimate,0.6582084161098067,0.6296414376289535,0.6867349572572392,Confidence,tcga_selectors.csv
+S8,boruta_rf | stability_matched | macro_auprc,estimate,0.6428031808944004,0.622334908465396,0.6727500619439544,Confidence,tcga_selectors.csv
+S8,boruta_rf | stability_matched | balanced_accuracy,estimate,0.6394754844818056,0.6130328273706909,0.6660982898791054,Confidence,tcga_selectors.csv
+S9,boruta_rf | low | archived_locked_medoid,pooled_difference,0.02068094405451304,0.00016875606017932866,0.04231407099376359,Confidence,ampad/main/ampad_weighting.csv
+S9,boruta_rf | low | archived_rfecv_only,pooled_difference,-0.008086912958918502,-0.022953851857733513,0.007117947601040859,Confidence,ampad/main/ampad_weighting.csv
+S9,boruta_rf | reference | archived_locked_medoid,pooled_difference,0.014019215407809926,-0.007848760904728544,0.03577684610007852,Confidence,ampad/main/ampad_weighting.csv
+S9,boruta_rf | reference | archived_rfecv_only,pooled_difference,0.001917507730259338,-0.013890435647378819,0.019432967434295696,Confidence,ampad/main/ampad_weighting.csv
+S9,svm_l1 | low | archived_locked_medoid,pooled_difference,-0.04552590104781651,-0.07072065323466506,-0.020346723307804904,Confidence,ampad/main/ampad_weighting.csv
+S9,svm_l1 | low | archived_rfecv_only,pooled_difference,-0.024163039155354227,-0.04348350100130553,-0.005101571546511386,Confidence,ampad/main/ampad_weighting.csv
+S9,svm_l1 | reference | archived_locked_medoid,pooled_difference,-0.05051654461236843,-0.07517217311331342,-0.024732133297793394,Confidence,ampad/main/ampad_weighting.csv
+S9,svm_l1 | reference | archived_rfecv_only,pooled_difference,-0.07141683547701672,-0.09068251792734044,-0.05217376159866427,Confidence,ampad/main/ampad_weighting.csv
+S9,xgboost | low | archived_locked_medoid,pooled_difference,-0.01499279445206414,-0.03587403065726169,0.00544838753409491,Confidence,ampad/main/ampad_weighting.csv
+S9,xgboost | low | archived_rfecv_only,pooled_difference,0.015387676344057466,0.0009422052353206035,0.029830273759313686,Confidence,ampad/main/ampad_weighting.csv
+S9,xgboost | reference | archived_locked_medoid,pooled_difference,0.019692585720384126,-0.0030903461640193084,0.042957349898069604,Confidence,ampad/main/ampad_weighting.csv
+S9,xgboost | reference | archived_rfecv_only,pooled_difference,-0.0161107952732662,-0.03245899226339002,-8.200384349821251e-05,Confidence,ampad/main/ampad_weighting.csv
+S10a,svm_l1 | direct | balanced_accuracy,point,0.5307146753955264,0.46045030914711765,0.6032924168030551,Confidence,adni_absolute.csv
+S10a,svm_l1 | direct | f1_macro,point,0.5208178354861251,0.4398070896612767,0.606439214915589,Confidence,adni_absolute.csv
+S10a,svm_l1 | direct | auroc_macro,point,0.7822119011747044,0.724894272666261,0.8330229153068045,Confidence,adni_absolute.csv
+S10a,svm_l1 | medoid | balanced_accuracy,point,0.5207219494453538,0.4458153755228223,0.6042530460083652,Confidence,adni_absolute.csv
+S10a,svm_l1 | medoid | f1_macro,point,0.5172425783819947,0.43074281884385357,0.6099331783373256,Confidence,adni_absolute.csv
+S10a,svm_l1 | medoid | auroc_macro,point,0.7836662658692782,0.7236747447425561,0.8350053997438307,Confidence,adni_absolute.csv
+S10a,xgboost | direct | balanced_accuracy,point,0.5347335879250773,0.4689977723222404,0.6071194762684123,Confidence,adni_absolute.csv
+S10a,xgboost | direct | f1_macro,point,0.5254885249141531,0.442418992110826,0.6101058377896613,Confidence,adni_absolute.csv
+S10a,xgboost | direct | auroc_macro,point,0.8093476732850968,0.7566767299786084,0.8581857725633786,Confidence,adni_absolute.csv
+S10a,xgboost | medoid | balanced_accuracy,point,0.5637934169849064,0.4833592471358429,0.6457667303146027,Confidence,adni_absolute.csv
+S10a,xgboost | medoid | f1_macro,point,0.5776084656084656,0.48234940691316835,0.6627686663784604,Confidence,adni_absolute.csv
+S10a,xgboost | medoid | auroc_macro,point,0.775325917123849,0.7196057963001009,0.831259619188219,Confidence,adni_absolute.csv
+S10a,boruta_rf | direct | balanced_accuracy,point,0.5767866884888161,0.49387206764866337,0.6630139570831061,Confidence,adni_absolute.csv
+S10a,boruta_rf | direct | f1_macro,point,0.5897330388233056,0.4966760195158813,0.6753626436584765,Confidence,adni_absolute.csv
+S10a,boruta_rf | direct | auroc_macro,point,0.7897189487327693,0.733077653548016,0.8447333976048057,Confidence,adni_absolute.csv
+S10a,boruta_rf | medoid | balanced_accuracy,point,0.5352518639752682,0.4603750681942171,0.6104909983633388,Confidence,adni_absolute.csv
+S10a,boruta_rf | medoid | f1_macro,point,0.53995253005154,0.4554151817106371,0.6264518657248943,Confidence,adni_absolute.csv
+S10a,boruta_rf | medoid | auroc_macro,point,0.7879147222483746,0.7322288173483426,0.8421613146052338,Confidence,adni_absolute.csv
+S10b,svm_l1 | balanced_accuracy,point,-0.0099927259501726,-0.06956242044008,0.0528336970358244,Confidence,adni_paired.csv
+S10b,svm_l1 | f1_macro,point,-0.0035752571041304,-0.0755903301414391,0.0711300819973666,Confidence,adni_paired.csv
+S10b,svm_l1 | auroc_macro,point,0.0014543646945738,-0.0313209881104896,0.0352544307142917,Confidence,adni_paired.csv
+S10b,xgboost | balanced_accuracy,point,0.029059829059829,-0.0467557737770504,0.1066582560465538,Confidence,adni_paired.csv
+S10b,xgboost | f1_macro,point,0.0521199406943124,-0.0438496048027019,0.1462450613096948,Confidence,adni_paired.csv
+S10b,xgboost | auroc_macro,point,-0.0340217561612478,-0.0750453153540199,0.0038493111876683,Confidence,adni_paired.csv
+S10b,boruta_rf | balanced_accuracy,point,-0.0415348245135478,-0.1071908528823423,0.0210310965630114,Confidence,adni_paired.csv
+S10b,boruta_rf | f1_macro,point,-0.0497805087717656,-0.1245338022619567,0.0221604858865249,Confidence,adni_paired.csv
+S10b,boruta_rf | auroc_macro,point,-0.0018042264843947,-0.0293169199826695,0.0263826808524033,Confidence,adni_paired.csv
+S13,boruta_rf | low | direct | macro_auroc,observed_delta,-0.010044985430558873,-0.028217752826382555,0.007856464298555455,Confidence,run_secondary.csv
+S13,boruta_rf | low | direct | balanced_accuracy,observed_delta,0.03423423423423433,-0.0035195772695772475,0.0710906098406099,Confidence,run_secondary.csv
+S13,boruta_rf | low | direct | macro_f1,observed_delta,0.04264514150982457,0.004652714370504624,0.08084140672020376,Confidence,run_secondary.csv
+S13,boruta_rf | low | rfecv_only | macro_auroc,observed_delta,-0.008086912958918502,-0.022953851857733513,0.007117947601040859,Confidence,run_secondary.csv
+S13,boruta_rf | low | rfecv_only | balanced_accuracy,observed_delta,0.0003927003927004513,-0.029949468699468754,0.029926368676368734,Confidence,run_secondary.csv
+S13,boruta_rf | low | rfecv_only | macro_f1,observed_delta,0.0016844678276221048,-0.031319264222637595,0.03332510127250316,Confidence,run_secondary.csv
+S13,boruta_rf | reference | rfecv_only | macro_auroc,observed_delta,0.001917507730259338,-0.013890435647378819,0.019432967434295696,Confidence,run_secondary.csv
+S13,boruta_rf | reference | rfecv_only | balanced_accuracy,observed_delta,0.03418803418803429,-0.0022606260106259875,0.0701322476322476,Confidence,run_secondary.csv
+S13,boruta_rf | reference | rfecv_only | macro_f1,observed_delta,0.04326359760624099,0.005314133135566335,0.08124909295714995,Confidence,run_secondary.csv
+S13,svm_l1 | low | direct | macro_auroc,observed_delta,-0.05584995929494563,-0.07917248236936324,-0.03409908761749497,Confidence,run_secondary.csv
+S13,svm_l1 | low | direct | balanced_accuracy,observed_delta,0.016320166320166307,-0.02782368907368919,0.06180006930006923,Confidence,run_secondary.csv
+S13,svm_l1 | low | direct | macro_f1,observed_delta,0.021105860915227148,-0.026633649702342617,0.07020349003421097,Confidence,run_secondary.csv
+S13,svm_l1 | low | rfecv_only | macro_auroc,observed_delta,-0.024163039155354227,-0.04348350100130553,-0.005101571546511386,Confidence,run_secondary.csv
+S13,svm_l1 | low | rfecv_only | balanced_accuracy,observed_delta,-0.024982674982674924,-0.06744802494802489,0.017013455763455768,Confidence,run_secondary.csv
+S13,svm_l1 | low | rfecv_only | macro_f1,observed_delta,0.0015154553299245865,-0.04166994917762678,0.04564453936908823,Confidence,run_secondary.csv
+S13,svm_l1 | reference | rfecv_only | macro_auroc,observed_delta,-0.07141683547701672,-0.09068251792734044,-0.05217376159866427,Confidence,run_secondary.csv
+S13,svm_l1 | reference | rfecv_only | balanced_accuracy,observed_delta,-0.01965811965811959,-0.0650701663201664,0.022776622776622846,Confidence,run_secondary.csv
+S13,svm_l1 | reference | rfecv_only | macro_f1,observed_delta,-0.017876719999166624,-0.06504804482656353,0.026194688391961065,Confidence,run_secondary.csv
+S13,xgboost | low | direct | macro_auroc,observed_delta,-0.03620619151610782,-0.057461000248739305,-0.015185234609954993,Confidence,run_secondary.csv
+S13,xgboost | low | direct | balanced_accuracy,observed_delta,-0.010926310926310911,-0.05289703164703153,0.03106722106722114,Confidence,run_secondary.csv
+S13,xgboost | low | direct | macro_f1,observed_delta,-0.009849445753617014,-0.05643503850520119,0.03778725472566985,Confidence,run_secondary.csv
+S13,xgboost | low | rfecv_only | macro_auroc,observed_delta,0.015387676344057466,0.0009422052353206035,0.029830273759313686,Confidence,run_secondary.csv
+S13,xgboost | low | rfecv_only | balanced_accuracy,observed_delta,-0.002702702702702675,-0.03908552783552789,0.034173885423885365,Confidence,run_secondary.csv
+S13,xgboost | low | rfecv_only | macro_f1,observed_delta,0.012412283955204884,-0.02830256251483411,0.053546714641561965,Confidence,run_secondary.csv
+S13,xgboost | reference | rfecv_only | macro_auroc,observed_delta,-0.0161107952732662,-0.03245899226339002,-8.200384349821251e-05,Confidence,run_secondary.csv
+S13,xgboost | reference | rfecv_only | balanced_accuracy,observed_delta,-0.008431508431508528,-0.04822187572187567,0.03264119889119875,Confidence,run_secondary.csv
+S13,xgboost | reference | rfecv_only | macro_f1,observed_delta,-0.011317882921478839,-0.055117015820427676,0.03465367430910059,Confidence,run_secondary.csv
+S15,boruta_rf | direct | roc_auc,estimate,0.6576832151300236,0.5380496453900709,0.7650118203309693,Confidence,group2_cgga_metrics.csv
+S15,boruta_rf | direct | auprc,estimate,0.6456088148854021,0.5541580023002148,0.7798274046023662,Confidence,group2_cgga_metrics.csv
+S15,boruta_rf | direct | balanced_accuracy,estimate,0.6293144208037824,0.5307210401891252,0.7269503546099291,Confidence,group2_cgga_metrics.csv
+S15,boruta_rf | full_medoid | roc_auc,estimate,0.6950354609929078,0.5824940898345153,0.7929078014184396,Confidence,group2_cgga_metrics.csv
+S15,boruta_rf | full_medoid | auprc,estimate,0.6886832979674956,0.593290189301053,0.8103107908840994,Confidence,group2_cgga_metrics.csv
+S15,boruta_rf | full_medoid | balanced_accuracy,estimate,0.6520094562647754,0.5538770685579197,0.7394799054373522,Confidence,group2_cgga_metrics.csv
+S15,svm_l1 | direct | roc_auc,estimate,0.6345153664302601,0.5148817966903073,0.7413829787234043,Confidence,group2_cgga_metrics.csv
+S15,svm_l1 | direct | auprc,estimate,0.6392101618923615,0.5403964521188717,0.7622246140310242,Confidence,group2_cgga_metrics.csv
+S15,svm_l1 | direct | balanced_accuracy,estimate,0.6293144208037824,0.5307328605200945,0.7264775413711584,Confidence,group2_cgga_metrics.csv
+S15,svm_l1 | full_medoid | roc_auc,estimate,0.6515366430260048,0.5347399527186761,0.7607801418439715,Confidence,group2_cgga_metrics.csv
+S15,svm_l1 | full_medoid | auprc,estimate,0.640454658265495,0.5484033398791394,0.7754918552900745,Confidence,group2_cgga_metrics.csv
+S15,svm_l1 | full_medoid | balanced_accuracy,estimate,0.607565011820331,0.5094444444444445,0.7052009456264776,Confidence,group2_cgga_metrics.csv
+S15,xgboost | direct | roc_auc,estimate,0.6836879432624113,0.5654728132387707,0.7853427895981088,Confidence,group2_cgga_metrics.csv
+S15,xgboost | direct | auprc,estimate,0.6745835938721089,0.5727500543709112,0.796598481462191,Confidence,group2_cgga_metrics.csv
+S15,xgboost | direct | balanced_accuracy,estimate,0.6515366430260048,0.5524822695035461,0.7486997635933805,Confidence,group2_cgga_metrics.csv
+S15,xgboost | full_medoid | roc_auc,estimate,0.7021276595744681,0.5867494089834516,0.8028486997635934,Confidence,group2_cgga_metrics.csv
+S15,xgboost | full_medoid | auprc,estimate,0.6888736140702646,0.5919604883024301,0.8204128554676808,Confidence,group2_cgga_metrics.csv
+S15,xgboost | full_medoid | balanced_accuracy,estimate,0.6723404255319149,0.573758865248227,0.7607565011820331,Confidence,group2_cgga_metrics.csv
+S17c,svm_l1 | roc_auc,delta_full_medoid_minus_rfecv,0.01891252955082745,-0.0648108747044917,0.10213947990543722,Confidence,group2_cgga_paired.csv
+S17c,svm_l1 | auprc,delta_full_medoid_minus_rfecv,0.02557500309963201,-0.07306299197637471,0.12700302734943364,Confidence,group2_cgga_paired.csv
+S17c,svm_l1 | balanced_accuracy,delta_full_medoid_minus_rfecv,0.011583924349881758,-0.08606382978723405,0.0990543735224586,Confidence,group2_cgga_paired.csv
+S17c,xgboost | roc_auc,delta_full_medoid_minus_rfecv,0.027423167848699803,-0.05061465721040196,0.10686761229314419,Confidence,group2_cgga_paired.csv
+S17c,xgboost | auprc,delta_full_medoid_minus_rfecv,0.0036540451734332624,-0.07480219330100338,0.10369415540197287,Confidence,group2_cgga_paired.csv
+S17c,xgboost | balanced_accuracy,delta_full_medoid_minus_rfecv,0.05271867612293135,-0.02269503546099283,0.13830969267139476,Confidence,group2_cgga_paired.csv
+S17c,boruta_rf | roc_auc,delta_full_medoid_minus_rfecv,0.012765957446808529,-0.05297872340425529,0.07848699763593381,Confidence,group2_cgga_paired.csv
+S17c,boruta_rf | auprc,delta_full_medoid_minus_rfecv,0.03537642728657964,-0.05581398552682728,0.12950185783310184,Confidence,group2_cgga_paired.csv
+S17c,boruta_rf | balanced_accuracy,delta_full_medoid_minus_rfecv,0.0009456264775413725,-0.06382978723404253,0.06572104018912528,Confidence,group2_cgga_paired.csv
+S18a,svm_l1 | rfecv_only | auroc,estimate,0.6326241134751773,0.5091962174940898,0.7413947990543734,Confidence,benchmark.csv
+S18a,svm_l1 | best_cv | auroc,estimate,0.6643026004728132,0.5456146572104019,0.7692789598108746,Confidence,benchmark.csv
+S18a,svm_l1 | full_medoid | auroc,estimate,0.6515366430260048,0.5347399527186761,0.7607801418439715,Confidence,benchmark.csv
+S18a,svm_l1 | elastic_net | auroc,estimate,0.6444444444444444,0.5229314420803782,0.7541371158392435,Confidence,benchmark.csv
+S18a,svm_l1 | regret_medoid | auroc,estimate,0.6515366430260048,0.5347399527186761,0.7607801418439715,Confidence,benchmark.csv
+S18a,svm_l1 | unrestricted_medoid | auroc,estimate,0.6718676122931443,0.5512884160756502,0.7758983451536643,Confidence,benchmark.csv
+S18a,xgboost | rfecv_only | auroc,estimate,0.6799054373522458,0.5612174940898345,0.7787352245862884,Confidence,benchmark.csv
+S18a,xgboost | best_cv | auroc,estimate,0.699290780141844,0.5806028368794327,0.7985815602836879,Confidence,benchmark.csv
+S18a,xgboost | full_medoid | auroc,estimate,0.7002364066193854,0.5824940898345153,0.8047281323877068,Confidence,benchmark.csv
+S18a,xgboost | elastic_net | auroc,estimate,0.6359338061465721,0.5134397163120568,0.7460992907801418,Confidence,benchmark.csv
+S18a,xgboost | regret_medoid | auroc,estimate,0.6453900709219859,0.5271631205673759,0.7498936170212765,Confidence,benchmark.csv
+S18a,xgboost | unrestricted_medoid | auroc,estimate,0.7002364066193854,0.5824940898345153,0.8047281323877068,Confidence,benchmark.csv
+S18a,boruta_rf | rfecv_only | auroc,estimate,0.6860520094562648,0.5711583924349882,0.7882033096926713,Confidence,benchmark.csv
+S18a,boruta_rf | best_cv | auroc,estimate,0.6940898345153664,0.5824822695035461,0.7924822695035458,Confidence,benchmark.csv
+S18a,boruta_rf | full_medoid | auroc,estimate,0.6940898345153664,0.5824822695035461,0.7924822695035458,Confidence,benchmark.csv
+S18a,boruta_rf | elastic_net | auroc,estimate,0.6061465721040189,0.4874586288416075,0.7158392434988179,Confidence,benchmark.csv
+S18a,boruta_rf | regret_medoid | auroc,estimate,0.6940898345153664,0.5824822695035461,0.7924822695035458,Confidence,benchmark.csv
+S18a,boruta_rf | unrestricted_medoid | auroc,estimate,0.7044917257683215,0.5938416075650118,0.8042671394799055,Confidence,benchmark.csv
+S18b,svm_l1 | regret_medoid | best_cv | auroc,difference,-0.012765957446808418,-0.07706855791962175,0.05153664302600459,Confidence,benchmark_difference.csv
+S18b,svm_l1 | regret_medoid | elastic_net | auroc,difference,0.007092198581560405,-0.0888888888888889,0.10358156028368778,Confidence,benchmark_difference.csv
+S18b,svm_l1 | regret_medoid | full_medoid | auroc,difference,0.0,0.0,0.0,Confidence,benchmark_difference.csv
+S18b,svm_l1 | regret_medoid | rfecv_only | auroc,difference,0.01891252955082745,-0.0648108747044917,0.10213947990543733,Confidence,benchmark_difference.csv
+S18b,svm_l1 | regret_medoid | unrestricted_medoid | auroc,difference,-0.02033096926713951,-0.08700945626477531,0.041134751773049705,Confidence,benchmark_difference.csv
+S18b,xgboost | regret_medoid | best_cv | auroc,difference,-0.05390070921985812,-0.15083924349881786,0.05013002364066195,Confidence,benchmark_difference.csv
+S18b,xgboost | regret_medoid | elastic_net | auroc,difference,0.009456264775413725,-0.11820330969267134,0.13191489361702124,Confidence,benchmark_difference.csv
+S18b,xgboost | regret_medoid | full_medoid | auroc,difference,-0.054846335697399495,-0.14326241134751772,0.028853427895980957,Confidence,benchmark_difference.csv
+S18b,xgboost | regret_medoid | rfecv_only | auroc,difference,-0.034515366430259986,-0.09741134751773052,0.02931442080378255,Confidence,benchmark_difference.csv
+S18b,xgboost | regret_medoid | unrestricted_medoid | auroc,difference,-0.054846335697399495,-0.14326241134751772,0.028853427895980957,Confidence,benchmark_difference.csv
+S18b,boruta_rf | regret_medoid | best_cv | auroc,difference,0.0,0.0,0.0,Confidence,benchmark_difference.csv
+S18b,boruta_rf | regret_medoid | elastic_net | auroc,difference,0.08794326241134753,-0.026950354609929117,0.20472813238770682,Confidence,benchmark_difference.csv
+S18b,boruta_rf | regret_medoid | full_medoid | auroc,difference,0.0,0.0,0.0,Confidence,benchmark_difference.csv
+S18b,boruta_rf | regret_medoid | rfecv_only | auroc,difference,0.008037825059101666,-0.061040189125295595,0.07424349881796673,Confidence,benchmark_difference.csv
+S18b,boruta_rf | regret_medoid | unrestricted_medoid | auroc,difference,-0.010401891252955098,-0.07139479905437351,0.048238770685579094,Confidence,benchmark_difference.csv
+S19c,original | auroc,estimate,0.6918706293706294,0.6201835664335664,0.7578715034965036,Confidence,nested_overall.csv
+S19c,original | auprc,estimate,0.6947092670380963,0.6258090699464436,0.7730874198816143,Confidence,nested_overall.csv
+S19c,original | balanced_accuracy,estimate,0.636013986013986,0.5702666083916084,0.6979960664335664,Confidence,nested_overall.csv
+S19c,regret | auroc,estimate,0.6673076923076924,0.5951748251748251,0.7374191433566434,Confidence,nested_overall.csv
+S19c,regret | auprc,estimate,0.6632666851139056,0.5931718238963947,0.7441724324109957,Confidence,nested_overall.csv
+S19c,regret | balanced_accuracy,estimate,0.6488636363636364,0.5844340034965035,0.7140865384615384,Confidence,nested_overall.csv
+S20d,full_1781 | svm_l1 | Locked - Direct | AUROC,delta,0.06944444444444442,-0.020862268518518502,0.16553819444444423,Confidence,radiomics_effects.csv
+S20d,full_1781 | xgboost | Locked - Direct | AUROC,delta,0.04166666666666674,-0.04976851851851838,0.13657407407407413,Confidence,radiomics_effects.csv
+S20d,full_1781 | boruta_rf | Locked - Direct | AUROC,delta,-0.0011574074074073293,-0.053240740740740755,0.05555555555555558,Confidence,radiomics_effects.csv
+S20d,stable_1346 | svm_l1 | Locked - Direct | AUROC,delta,0.005787037037037035,-0.06365740740740744,0.07754629629629628,Confidence,radiomics_effects.csv
+S20d,stable_1346 | xgboost | Locked - Direct | AUROC,delta,-0.00694444444444442,-0.12618634259259262,0.11226851851851849,Confidence,radiomics_effects.csv
+S20d,stable_1346 | boruta_rf | Locked - Direct | AUROC,delta,-1.1102230246251565e-16,-0.06249999999999989,0.06018518518518512,Confidence,radiomics_effects.csv
+S20d,stable_vs_full | svm_l1 | Stable locked - Full locked | AUROC,delta,-0.0625,-0.21183449074074087,0.0752314814814814,Confidence,radiomics_effects.csv
+S20d,stable_vs_full | xgboost | Stable locked - Full locked | AUROC,delta,-0.1342592592592593,-0.2835648148148147,0.002343749999999906,Confidence,radiomics_effects.csv
+S20d,stable_vs_full | boruta_rf | Stable locked - Full locked | AUROC,delta,-1.1102230246251565e-16,-0.13773148148148145,0.13891782407407396,Confidence,radiomics_effects.csv
+S21b,svm_l1 | auroc,estimate,0.6439716312056738,0.5281323877068558,0.750354609929078,Confidence,heldout_intervals.csv
+S21b,svm_l1 | auprc,estimate,0.6505392039152861,0.540165893216005,0.7681887164935153,Confidence,heldout_intervals.csv
+S21b,svm_l1 | balanced_accuracy,estimate,0.6182033096926713,0.5200945626477541,0.7153664302600473,Confidence,heldout_intervals.csv
+S21b,xgboost | auroc,estimate,0.7059101654846336,0.5928841607565012,0.8085106382978723,Confidence,heldout_intervals.csv
+S21b,xgboost | auprc,estimate,0.6891706691468241,0.5808840882024593,0.8187714704374373,Confidence,heldout_intervals.csv
+S21b,xgboost | balanced_accuracy,estimate,0.6940898345153664,0.5983215130023641,0.7825059101654847,Confidence,heldout_intervals.csv
+S21b,boruta_rf | auroc,estimate,0.6817966903073286,0.5663947990543735,0.783451536643026,Confidence,heldout_intervals.csv
+S21b,boruta_rf | auprc,estimate,0.6786440581497797,0.5679976197031807,0.7906329406975469,Confidence,heldout_intervals.csv
+S21b,boruta_rf | balanced_accuracy,estimate,0.6524822695035462,0.5548345153664302,0.7408983451536643,Confidence,heldout_intervals.csv
+S23c,svm_l1 | wrap_locked_minus_elastic_net | auroc,difference,0.021276595744680882,-0.08322695035460984,0.13145390070921986,Confidence,null_contrasts.csv
+S23c,svm_l1 | wrap_locked_minus_elastic_net | auprc,difference,0.04306416330967755,-0.0600253354256475,0.14858060795236136,Confidence,null_contrasts.csv
+S23c,svm_l1 | wrap_locked_minus_elastic_net | balanced_accuracy,difference,-0.06335697399527196,-0.17258865248226954,0.047293144208037825,Confidence,null_contrasts.csv
+S23c,xgboost | wrap_locked_minus_elastic_net | auroc,difference,0.04917257683215126,-0.05910165484633567,0.17022458628841614,Confidence,null_contrasts.csv
+S23c,xgboost | wrap_locked_minus_elastic_net | auprc,difference,0.04511503969544528,-0.062004597248228065,0.1714362513607777,Confidence,null_contrasts.csv
+S23c,xgboost | wrap_locked_minus_elastic_net | balanced_accuracy,difference,0.07825059101654852,-0.03098108747044916,0.19621749408983447,Confidence,null_contrasts.csv
+S23c,boruta_rf | wrap_locked_minus_elastic_net | auroc,difference,0.08226950354609941,-0.029834515366430298,0.20047281323877064,Confidence,null_contrasts.csv
+S23c,boruta_rf | wrap_locked_minus_elastic_net | auprc,difference,0.09250941273920377,-0.035254441241157675,0.19956155753704394,Confidence,null_contrasts.csv
+S23c,boruta_rf | wrap_locked_minus_elastic_net | balanced_accuracy,difference,0.04586288416075657,-0.07542553191489355,0.16477541371158388,Confidence,null_contrasts.csv
+S24b,class_1_vs_0 | PROT__TARBP2,posterior_mean,0.0009955366067928343,-0.011055346112698317,0.016080957790836695,Credible,group4_full_top.csv
+S24b,class_1_vs_0 | METAB__dimethyl sulfone,posterior_mean,0.0009678379178649308,-0.010950377583503723,0.01676199929788709,Credible,group4_full_top.csv
+S24b,class_1_vs_0 | PROT__PAPPA,posterior_mean,-0.0009209446245536697,-0.016334531642496587,0.01128907238598913,Credible,group4_full_top.csv
+S24b,class_1_vs_0 | PROT__ACY3,posterior_mean,-0.0009179581809867017,-0.01580455251969397,0.01103943113703281,Credible,group4_full_top.csv
+S24b,class_1_vs_0 | PROT__MDM2,posterior_mean,0.0009042132178831928,-0.010234788106754421,0.016134561412036428,Credible,group4_full_top.csv
+S24b,class_2_vs_0 | PROT__YWHAG,posterior_mean,0.05088328039082444,-0.03393749948590994,0.14449456967413427,Credible,group4_full_top.csv
+S24b,class_2_vs_0 | PROT__TMOD2,posterior_mean,0.049662375522140964,-0.03706586416810751,0.14167921580374243,Credible,group4_full_top.csv
+S24b,class_2_vs_0 | PROT__YWHAB,posterior_mean,0.04464993164731777,-0.045795388706028464,0.13560573980212215,Credible,group4_full_top.csv
+S24b,class_2_vs_0 | PROT__YWHAZ,posterior_mean,0.04351868683438011,-0.04392658062279224,0.13955885656178,Credible,group4_full_top.csv
+S24b,class_2_vs_0 | PROT__PPP3CA|PPP3R1,posterior_mean,0.042531248234588474,-0.05101035125553608,0.13317284025251866,Credible,group4_full_top.csv
+S24b,class_2_vs_1 | PROT__YWHAG,posterior_mean,0.05079215546938212,-0.034839207027107466,0.14441958330571653,Credible,group4_full_top.csv
+S24b,class_2_vs_1 | PROT__TMOD2,posterior_mean,0.04989818944607214,-0.03818591274321079,0.14267897047102457,Credible,group4_full_top.csv
+S24b,class_2_vs_1 | PROT__YWHAB,posterior_mean,0.0446002717510637,-0.047263962030410764,0.1350215032696724,Credible,group4_full_top.csv
+S24b,class_2_vs_1 | PROT__YWHAZ,posterior_mean,0.04354916211211457,-0.04591087587177753,0.13854029551148417,Credible,group4_full_top.csv
+S24b,class_2_vs_1 | PROT__PPP3CA|PPP3R1,posterior_mean,0.042769808044862655,-0.05018699625506997,0.13432687483727931,Credible,group4_full_top.csv
+S27b,PROT__ACHE.1 | MCI_vs_CN,posterior_mean,-0.11930347,-0.4659756,0.11184595,Credible,shared_posterior.csv
+S27b,PROT__YWHAG | MCI_vs_CN,posterior_mean,0.10403796,-0.16988175,0.51003784,Credible,shared_posterior.csv
+S27b,PROT__PPP3CA|PPP3R1 | MCI_vs_CN,posterior_mean,-0.05518449,-0.43218905,0.21167059,Credible,shared_posterior.csv
+S27b,PROT__NEFH | MCI_vs_CN,posterior_mean,0.05416831,-0.17343599,0.32344517,Credible,shared_posterior.csv
+S27b,METAB__S-methylcysteine sulfoxide | MCI_vs_CN,posterior_mean,-0.100688964,-0.33235773,0.07871439,Credible,shared_posterior.csv
+S27b,PROT__ACHE.1 | Dementia_vs_CN,posterior_mean,-0.56838614,-0.9695752,-0.19585337,Credible,shared_posterior.csv
+S27b,PROT__YWHAG | Dementia_vs_CN,posterior_mean,0.7676424,0.028092688,1.6232563,Credible,shared_posterior.csv
+S27b,PROT__PPP3CA|PPP3R1 | Dementia_vs_CN,posterior_mean,1.1835842,0.4392293,1.9371648,Credible,shared_posterior.csv
+S27b,PROT__NEFH | Dementia_vs_CN,posterior_mean,0.2585225,-0.07259963,0.6871812,Credible,shared_posterior.csv
+S27b,METAB__S-methylcysteine sulfoxide | Dementia_vs_CN,posterior_mean,0.08548844,-0.14624359,0.35859677,Credible,shared_posterior.csv
+S27b,PROT__ACHE.1 | Dementia_vs_MCI,posterior_mean,-0.44908348,-0.7960706,-0.12172259,Credible,shared_posterior.csv
+S27b,PROT__YWHAG | Dementia_vs_MCI,posterior_mean,0.6636045,-0.122170426,1.5296401,Credible,shared_posterior.csv
+S27b,PROT__PPP3CA|PPP3R1 | Dementia_vs_MCI,posterior_mean,1.2387687,0.5190103,1.9701995,Credible,shared_posterior.csv
+S27b,PROT__NEFH | Dementia_vs_MCI,posterior_mean,0.20435455,-0.17176773,0.61148775,Credible,shared_posterior.csv
+S27b,METAB__S-methylcysteine sulfoxide | Dementia_vs_MCI,posterior_mean,0.18617749,-0.07105914,0.46284142,Credible,shared_posterior.csv
+S27c,Restricted Laplace Bayesian model,balanced_accuracy,0.5478996181123841,0.468,0.628,Confidence,bayes_performance.csv
+S27c,Restricted Laplace Bayesian model,macro_f1,0.551201771030993,0.461,0.638,Confidence,bayes_performance.csv
+S27c,Restricted Laplace Bayesian model,macro_ovr_auroc,0.8029174597086316,0.744,0.856,Confidence,bayes_performance.csv
+S27c,Candidate-union random forest,balanced_accuracy,0.5720767412256774,0.495,0.649,Confidence,bayes_performance.csv
+S27c,Candidate-union random forest,macro_f1,0.5742244686343247,0.478,0.659,Confidence,bayes_performance.csv
+S27c,Candidate-union random forest,macro_ovr_auroc,0.7879011613029873,0.734,0.84,Confidence,bayes_performance.csv
+S27c,STABL random forest,balanced_accuracy,0.4676486633933441,0.395,0.545,Confidence,bayes_performance.csv
+S27c,STABL random forest,macro_f1,0.465443418150431,0.383,0.545,Confidence,bayes_performance.csv
+S27c,STABL random forest,macro_ovr_auroc,0.7058963819308804,0.639,0.768,Confidence,bayes_performance.csv
+S30a,TCGA mean,effect,-0.0015005034883613,-0.0056215787763993,0.0027787732441221,Confidence,search_contrasts.csv
+S30a,SVM-L1,effect,-0.0009206716981517,-0.008479328050056,0.0059121359369941,Confidence,search_contrasts.csv
+S30a,XGBoost,effect,0.0014775850546933,-0.0058244594295182,0.0091617048373413,Confidence,search_contrasts.csv
+S30a,Boruta-RF,effect,-0.0050584238216258,-0.011639130116182,0.0015141093574352,Confidence,search_contrasts.csv
+S30a,St. Jude,effect,0.0,0.0,0.0,Confidence,search_contrasts.csv
+S30a,Hatzis,effect,-0.0108767303889255,-0.0289002417051198,0.0047269830806416,Confidence,search_contrasts.csv
+S30a,"Hatzis, no ESR1",effect,0.0,0.0,0.0,Confidence,search_contrasts.csv
+S30c,correlated_interaction | direct | 10,fraction,0.0,-2.160106385243777e-19,0.0038267584855549135,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | direct | 30,fraction,0.0,-2.160106385243777e-19,0.0038267584855549135,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | direct | 60,fraction,0.003,0.0010207838811386466,0.008783014053502937,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | direct | 120,fraction,0.022,0.014572707764791224,0.03308567334739927,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | direct | 240,fraction,0.096,0.0792569000983972,0.1158351207579312,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | direct | 500,fraction,0.4,0.3700747812113781,0.43069057048573295,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | direct | 1000,fraction,1.0,0.9961732415144451,1.0,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | with_proxies | 10,fraction,0.0,-2.160106385243777e-19,0.0038267584855549135,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | with_proxies | 30,fraction,0.0,-2.160106385243777e-19,0.0038267584855549135,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | with_proxies | 60,fraction,0.011,0.006153174098086734,0.019589395700785973,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | with_proxies | 120,fraction,0.048,0.036393301020808184,0.06306608865013347,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | with_proxies | 240,fraction,0.196,0.17257900508841048,0.22174766407080695,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | with_proxies | 500,fraction,0.701,0.6718992775111111,0.7285623655776957,Wilson (proportion),width_summary.csv
+S30c,correlated_interaction | with_proxies | 1000,fraction,1.0,0.9961732415144451,1.0,Wilson (proportion),width_summary.csv
+S31b,additive | ANOVA60,delta,0.009900539990596275,0.002106509716155885,0.017769601055883606,Confidence,pairs_paired.csv
+S31b,additive | filler,delta,-0.000918774302688774,-0.0068620037292811955,0.005292282244420274,Confidence,pairs_paired.csv
+S31b,correlated | ANOVA60,delta,-0.019309127694653844,-0.028384040870672797,-0.009724086374577083,Confidence,pairs_paired.csv
+S31b,correlated | filler,delta,0.00042262601067031836,-0.005368473681816043,0.005245144162454682,Confidence,pairs_paired.csv
+S31b,correlated_interaction | ANOVA60,delta,-0.010040468108026817,-0.01597764537216214,-0.004085469149736879,Confidence,pairs_paired.csv
+S31b,correlated_interaction | filler,delta,0.0033959774419003884,-0.002419544731767009,0.008638290367127955,Confidence,pairs_paired.csv
+S31b,interaction | ANOVA60,delta,0.01194787678343887,0.0007021204514073868,0.02186859299983384,Confidence,pairs_paired.csv
+S31b,interaction | filler,delta,0.0022320766788798017,-0.004240898403925336,0.008488928612297978,Confidence,pairs_paired.csv
+S31c,additive | shuffled,delta,-0.036186013903621576,-0.045985850733257484,-0.026465836033086363,Confidence,products_paired.csv
+S31c,additive | hybrid,delta,-0.043299694192660707,-0.053923450266791885,-0.03258692451892252,Confidence,products_paired.csv
+S31c,correlated | shuffled,delta,-0.027946686128927634,-0.034336543484143084,-0.021397758769943546,Confidence,products_paired.csv
+S31c,correlated | hybrid,delta,-0.03127945476614542,-0.03738926351945312,-0.02480896439355541,Confidence,products_paired.csv
+S31c,correlated_interaction | shuffled,delta,-0.005666481306725161,-0.015164883299887235,0.003822248951370247,Confidence,products_paired.csv
+S31c,correlated_interaction | hybrid,delta,-0.0034929702720079853,-0.013597917475109706,0.006555763451521748,Confidence,products_paired.csv
+S31c,interaction | shuffled,delta,-0.005393311639739784,-0.01688286318773034,0.00634947316629222,Confidence,products_paired.csv
+S31c,interaction | hybrid,delta,-0.011505718132050554,-0.024106715170918627,0.001427742800482237,Confidence,products_paired.csv
+S32b,ADNI | RFECV_native,delta_auc,-0.01636723538584106,-0.04041607696768478,0.006767251774226106,Confidence,results_paired.csv
+S32b,CGGA | RFECV_native,delta_auc,-0.005516154452324673,-0.04917651694247446,0.0345271867612293,Confidence,results_paired.csv
+S32b,VGH_full | RFECV_native,delta_auc,-0.02314814814814825,-0.08950617283950624,0.04167631172839497,Confidence,results_paired.csv
+S32b,VGH_stable | RFECV_native,delta_auc,0.03858024691358025,-0.02044753086419754,0.10108989197530871,Confidence,results_paired.csv
+S32b,ADNI | rfe_matched,delta_auc,-0.011373293647837457,-0.02886655733609018,0.0062392078049305156,Confidence,results_paired_rfe.csv
+S32b,CGGA | rfe_matched,delta_auc,-0.0190701339637509,-0.05689913317572889,0.015764381402679273,Confidence,results_paired_rfe.csv
+S32b,VGH_full | rfe_matched,delta_auc,-0.025077160493827133,-0.08873456790123452,0.03780864197530864,Confidence,results_paired_rfe.csv
+S32b,VGH_stable | rfe_matched,delta_auc,-0.020061728395061706,-0.07138310185185202,0.03317901234567899,Confidence,results_paired_rfe.csv
+S33a,xgboost | 50 | 4x3_ga | 4x3_uniform,delta_auc,-0.0006090785234198481,-0.005424974755429021,0.0042617359187235755,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 50 | 8x5_ga | 8x5_uniform,delta_auc,0.0005343392455060547,-0.005651848174031418,0.006724976315833844,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 50 | 16x10_ga | 16x10_uniform,delta_auc,0.0022082257286929474,-0.0010627644459483192,0.0055063584706677915,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 50 | 32x20_ga | 32x20_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 100 | 4x3_ga | 4x3_uniform,delta_auc,0.0003176600856255041,-0.005464911252691107,0.006071618208849759,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 100 | 8x5_ga | 8x5_uniform,delta_auc,0.0017991878288989849,-0.004535965348961632,0.008016265218471286,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 100 | 16x10_ga | 16x10_uniform,delta_auc,0.00016138478951732704,-0.0057031057340407336,0.005781806952171875,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 100 | 32x20_ga | 32x20_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 200 | 4x3_ga | 4x3_uniform,delta_auc,-0.0014399912400347992,-0.005201532300537737,0.002265601225137586,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 200 | 8x5_ga | 8x5_uniform,delta_auc,0.0035153345036877948,-0.00429350688978461,0.011183799065101108,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 200 | 16x10_ga | 16x10_uniform,delta_auc,5.286931569414843e-05,-0.005406344975003721,0.005577196982090057,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 200 | 32x20_ga | 32x20_uniform,delta_auc,-0.00011481569902238586,-0.0027779572365139115,0.002396366106171071,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 500 | 4x3_ga | 4x3_uniform,delta_auc,-0.00343415596259522,-0.00735623040696635,0.0007173260905068126,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 500 | 8x5_ga | 8x5_uniform,delta_auc,-0.003074485287125839,-0.008809274142439233,0.0028000606456378414,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 500 | 16x10_ga | 16x10_uniform,delta_auc,0.0014722347034461514,-0.006700736881067218,0.009862782978466877,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 500 | 32x20_ga | 32x20_uniform,delta_auc,0.0015734924525713234,-0.004773260723387721,0.008107519667786344,Confidence,screen_sensitivity/paired_differences.csv
+S33a,xgboost | 50 | 32x40_ga | 32x40_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 50 | 64x20_ga | 64x20_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 50 | 64x32_ga | 64x32_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 100 | 32x40_ga | 32x40_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 100 | 64x20_ga | 64x20_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 100 | 64x32_ga | 64x32_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 200 | 32x40_ga | 32x40_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 200 | 64x20_ga | 64x20_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 200 | 64x32_ga | 64x32_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 500 | 32x40_ga | 32x40_uniform,delta_auc,-0.00012446155335021913,-0.005799388969022784,0.005391588588209547,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 500 | 64x20_ga | 64x20_uniform,delta_auc,0.0016947137170212345,-0.0004823478986527907,0.003930105641457449,Confidence,screen_sensitivity/extended_differences.csv
+S33a,xgboost | 500 | 64x32_ga | 64x32_uniform,delta_auc,0.0,0.0,0.0,Confidence,screen_sensitivity/extended_differences.csv
+S34c,equal_mean | 100 | 4x3_ga | 4x3_uniform,delta_auc,6.617134978958994e-06,-0.004020109518574644,0.00396140278350413,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 100 | 4x3_double_ga | 4x3_double_uniform,delta_auc,0.0021442832498606013,-0.0023739928094274,0.006878715489128126,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 100 | 4x3_mixed_ga | 4x3_mixed_uniform,delta_auc,0.0018990709561375052,-0.001929576017397,0.005943473082302749,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 100 | 8x5_ga | 8x5_uniform,delta_auc,0.0004048446001629902,-0.0038528242528262256,0.004438622924221111,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 100 | 8x5_double_ga | 8x5_double_uniform,delta_auc,0.004566243716987994,-0.001197859296204265,0.010053275069183548,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 100 | 8x5_mixed_ga | 8x5_mixed_uniform,delta_auc,0.0038129555195993703,-0.0010867458832849064,0.00857367909460532,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 500 | 4x3_ga | 4x3_uniform,delta_auc,0.002256700430442793,-0.0018691543797995092,0.0067021794461326265,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 500 | 4x3_double_ga | 4x3_double_uniform,delta_auc,-0.002364569848297915,-0.00731819946435372,0.0029871328213592753,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 500 | 4x3_mixed_ga | 4x3_mixed_uniform,delta_auc,0.0008360738513699673,-0.003168203571198841,0.005065042157399315,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 500 | 8x5_ga | 8x5_uniform,delta_auc,0.001135488906820914,-0.0036749395582188786,0.0058956591265694235,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 500 | 8x5_double_ga | 8x5_double_uniform,delta_auc,-0.0047873907294682105,-0.009993300004298539,0.0009766456620562756,Confidence,exchange_distance/paired.csv
+S34c,equal_mean | 500 | 8x5_mixed_ga | 8x5_mixed_uniform,delta_auc,0.0008118445723965806,-0.004642271210898127,0.006173029743609318,Confidence,exchange_distance/paired.csv
+S35,cv | single | mode,run_minus,0.0003993703358212697,-0.000947484258395781,0.0016763351212687313,Confidence,gse7390_exchange.csv
+S35,cv | single | best,run_minus,0.0014765041977613524,-0.0004433885261196535,0.0035856970032652337,Confidence,gse7390_exchange.csv
+S35,cv | single | unique,run_minus,0.0011529267723879855,1.4575559703522422e-06,0.002525980935168004,Confidence,gse7390_exchange.csv
+S35,cv | single | start,run_minus,0.0030579524253733226,-0.0015952221315300246,0.0089439278218284,Confidence,gse7390_exchange.csv
+S35,cv | single | rfe,run_minus,0.002708138992537412,-0.014071682602611973,0.018147081972947662,Confidence,gse7390_exchange.csv
+S35,cv | single | screen,run_minus,0.005098530783582245,-0.012201346781716346,0.02334071828358185,Confidence,gse7390_exchange.csv
+S35,cv | double | mode,run_minus,-0.000580107276119679,-0.0018394356343283153,0.0005658232276118597,Confidence,gse7390_exchange.csv
+S35,cv | double | best,run_minus,-0.0006267490671643117,-0.003973661963619377,0.001982421875000272,Confidence,gse7390_exchange.csv
+S35,cv | double | unique,run_minus,0.00014867070895507872,-0.0013848239272388012,0.0013002128031716488,Confidence,gse7390_exchange.csv
+S35,cv | double | start,run_minus,0.002727087220149027,-0.004273626982276108,0.010331557544309726,Confidence,gse7390_exchange.csv
+S35,cv | double | rfe,run_minus,0.0023772737873131167,-0.012797086345615463,0.01673062908115625,Confidence,gse7390_exchange.csv
+S35,cv | double | screen,run_minus,0.004767665578357949,-0.012165490904850982,0.022674105060634383,Confidence,gse7390_exchange.csv
+S35,site | single | mode,run_minus,0.0005280026990550635,-0.0005857793522269866,0.0016517796896086273,Confidence,gse7390_exchange.csv
+S35,site | single | best,run_minus,-0.00044534412955477,-0.002663714574898601,0.0014205465587045626,Confidence,gse7390_exchange.csv
+S35,site | single | unique,run_minus,-0.0004959514170043144,-0.0013428643724695904,1.686909581577467e-06,Confidence,gse7390_exchange.csv
+S35,site | single | start,run_minus,-0.007366734143050224,-0.01760159412955448,-0.0006241565452093061,Confidence,gse7390_exchange.csv
+S35,site | single | rfe,run_minus,0.001103552244856143,-0.01805815287401364,0.02053869423863715,Confidence,gse7390_exchange.csv
+S35,site | single | screen,run_minus,0.006411916649330607,-0.015622866526112816,0.032672576017613225,Confidence,gse7390_exchange.csv
+S35,site | double | mode,run_minus,0.0005153508771931214,-0.00045401062753024356,0.0015642290823210977,Confidence,gse7390_exchange.csv
+S35,site | double | best,run_minus,8.264190043372199e-05,-0.003316279044182563,0.00364140136179613,Confidence,gse7390_exchange.csv
+S35,site | double | unique,run_minus,-0.00040127111637400237,-0.0022958634376685355,0.0014675449931456854,Confidence,gse7390_exchange.csv
+S35,site | double | start,run_minus,-0.00404084521504422,-0.012912097342017259,0.0023496706859122587,Confidence,gse7390_exchange.csv
+S35,site | double | rfe,run_minus,0.0044294411728621474,-0.01492217445978905,0.02493648627068968,Confidence,gse7390_exchange.csv
+S35,site | double | screen,run_minus,0.009737805577336611,-0.010901454809492611,0.034751631568279075,Confidence,gse7390_exchange.csv

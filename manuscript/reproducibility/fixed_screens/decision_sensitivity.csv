@@ -1,0 +1,13 @@
+task,mode,unique,eligible,mean_jaccard,regret,changed_best,changed_initial,changed_unique,unique_is_best,retained_omit,retained_boot,available3,same3,available4,same4
+ADNI__svm_l1,exchange,3,1,0.8266666666666667,0.0,0,1,0,1,2,17,6,6,4,4
+ADNI__xgboost,exchange,1,5,1.0,0.0,0,0,0,1,3,27,10,10,5,5
+ADNI__boruta_rf,exchange,5,5,0.7066666666666667,0.0,0,0,0,1,2,23,6,6,4,4
+CGGA__svm_l1,exchange,2,1,0.9111111111111111,0.0,0,1,0,1,1,20,6,6,4,4
+CGGA__xgboost,exchange,1,5,1.0,0.0,0,0,0,1,3,27,10,10,5,5
+CGGA__boruta_rf,exchange,1,5,1.0,0.0,0,0,0,1,3,27,10,10,5,5
+RADIOMICS__full_1781__svm_l1,exchange,1,5,1.0,0.0,0,0,0,1,3,27,10,10,5,5
+RADIOMICS__full_1781__xgboost,exchange,5,1,0.6355555555555555,0.0,0,1,0,1,1,19,6,6,4,4
+RADIOMICS__full_1781__boruta_rf,exchange,1,5,1.0,0.0,0,1,0,1,3,27,10,10,5,5
+RADIOMICS__stable_1346__svm_l1,expand,2,5,0.8666666666666667,0.008663634394628583,1,1,1,1,2,16,10,7,5,2
+RADIOMICS__stable_1346__xgboost,expand,3,2,0.77,0.0,0,1,0,1,3,26,9,9,5,5
+RADIOMICS__stable_1346__boruta_rf,exchange,1,5,1.0,0.0,0,0,0,1,3,27,10,10,5,5

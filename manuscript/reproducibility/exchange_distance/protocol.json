@@ -1,0 +1,45 @@
+{
+  "protocol": {
+    "caps": [
+      100,
+      500
+    ],
+    "budgets": [
+      [
+        4,
+        3
+      ],
+      [
+        8,
+        5
+      ]
+    ],
+    "modes": [
+      "double",
+      "mixed"
+    ],
+    "arms": [
+      "ga",
+      "uniform"
+    ],
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "primary": "Compare double GA vs single GA at cap 100, 4x3, equal-weight screen average, paired OOF AUROC and across-fold Jaccard.",
+    "secondary": "Mixed search at fixed 50:50 proposal ratio each generation. Compare each policy vs distance-matched random, grouped start, and single GA. Repeat at cap 500 and 8x5. Report XGBoost separately as the only complete cap contrast.",
+    "scope": "Retrospective TCGA sensitivity, fixed existing splits, fixed core of 4, fixed k. All methods include the same grouped starting panel. Match per-run distinct proposals and GA vs uniform first generation. Estimate conditional 95% paired intervals from 2000 shared class-stratified participant draws, no multiplicity adjustment."
+  },
+  "hashes": {
+    "two_swap.py": "c7961dc0c168d66621a865a1972e941e825ea1fab96c267ee3b203abc2bfad43",
+    "two_train.py": "d457e3f4653918d84f5890a006d14146578a37da196e71652ac66a98f9f77ede",
+    "design.json": "535bd6291dc07d34175625428e9378653dd3c865f7fc31fc16051edbaac55d40",
+    "group_lock.json": "288704fb1ee32f1a0b2c84ef1f427fa56d33b90bbfb970f566569152de5c0887",
+    "landscape_lock.json": "952eb2337b7aabf6c280a1299e0cd8c4abf2b38b0a64a1acd8d55e33e2b569eb",
+    "choice_lock.json": "c2e6cb58cd26f6e720c27dfe4c43f1360a059338add781ebe0f40745a2b2aee9",
+    "choose.py": "83318839a486e3323814af5d7f7a32b16d47da75a8e75978a0d97f65b86721f9"
+  }
+}

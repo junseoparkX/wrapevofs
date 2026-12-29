@@ -1,0 +1,17 @@
+scenario,method,n,mean_auc,pair_fraction
+additive,anova,30,0.6367324877159872,
+additive,hybrid,30,0.6403628810540559,
+additive,ranked,30,0.5970631868613953,
+additive,shuffled,30,0.6332492007650168,
+correlated,anova,30,0.714870493765314,
+correlated,hybrid,30,0.6997954471220342,
+correlated,ranked,30,0.6685159923558889,
+correlated,shuffled,30,0.6964626784848166,
+correlated_interaction,anova,30,0.661551094724457,
+correlated_interaction,hybrid,30,0.6582136586179346,
+correlated_interaction,ranked,30,0.6547206883459266,0.1
+correlated_interaction,shuffled,30,0.6603871696526517,0.0
+interaction,anova,30,0.5906030094583429,
+interaction,hybrid,30,0.597642824265008,
+interaction,ranked,30,0.5861371061329574,0.4666666666666667
+interaction,shuffled,30,0.5915304177726972,0.0

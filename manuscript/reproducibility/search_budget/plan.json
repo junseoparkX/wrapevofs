@@ -1,0 +1,48 @@
+{
+  "design": "Retrospective paired TCGA analysis, 491 participants; two 5-fold repeats by three fixed screens. No tuning on the new comparisons.",
+  "space": "Hold the original grouped start and core fixed. Evaluate every legal single exchange once per training split, then reveal only the visited scores to each search. No outer predictions until all decisions are sealed.",
+  "budgets": [
+    [
+      4,
+      3
+    ],
+    [
+      8,
+      5
+    ],
+    [
+      16,
+      10
+    ],
+    [
+      32,
+      20
+    ]
+  ],
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "arms": [
+    "ga",
+    "no_cross",
+    "no_mut",
+    "uniform",
+    "matched0",
+    "matched1",
+    "matched2"
+  ],
+  "anchors": [
+    "group_seed",
+    "rfecv_only",
+    "rfe_matched"
+  ],
+  "comparisons": "At each budget compare GA minus each other arm, GA minus starting panel and original 4x3 GA. Secondary anchors RFECV and RF-RFE. Compare each ablation to uniform. Equal branch and repeat mean OOF macro AUROC, across-fold Jaccard, within-bank diversity, coverage and saturation. Paired 2000 class-stratified participant bootstrap conditional on fitted models. Exploratory, no multiplicity correction. No inferential test on fold pairs.",
+  "operators": "Exact package evolve_swaps. No crossover uses one tournament winner for both coordinates, keeps independent 25% mutations. No mutation keeps two tournaments with no mutation. Keep original 12-attempt uniform fallback and log its use. Uniform uses package uniform=True. Same first generation, no repeated exchange within one run, cap at search space.",
+  "controls": "In addition to independent uniform sampling per run, three conditional controls match each GA bank on all five starts, per-run lengths, unique evaluation budget and visit multiplicities using archived first-use remapping. Random seeds as in previously frozen comparison. No extra proposals when space exhausted.",
+  "locking": "Original Pareto rule including seed, then same 64-tree, 3-fold rescore and 0.01 constrained medoid with duplicates retained. Five runs always. Reuse identical fits within split. Final forest 500 trees per ordered panel. Original evaluation and bootstrap seeds.",
+  "validation": "Recover published-package GA trajectories for each budget, primary and random decisions for 4x3, OOF metrics and contrasts. Check equality of arms at exhaustion. No participant rows in exported results."
+}

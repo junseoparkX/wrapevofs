@@ -1,0 +1,8 @@
+# Direct dependencies for the public GSE7390 analysis, CPython 3.12.3 on Linux
+numpy==2.5.1
+pandas==3.0.3
+scipy==1.18.1
+scikit-learn==1.9.0
+joblib==1.6.0
+PyYAML==6.0.4
+threadpoolctl==3.8.0

@@ -1,0 +1,16 @@
+branch,current_method,comparator,metric,difference,ci_low,ci_high,bootstrap_resamples
+svm_l1,regret_constrained_medoid,direct,macro_ovr_auroc,-0.008225955441573674,-0.02387198373330212,0.0062619772853328365,2000
+svm_l1,regret_constrained_medoid,rfecv_only,macro_ovr_auroc,-0.005795482498859306,-0.016696708204184094,0.004999094007988142,2000
+svm_l1,regret_constrained_medoid,highest_locking_score,macro_ovr_auroc,-0.00032876058461794866,-0.0048035929545931,0.004002147358637242,2000
+svm_l1,regret_constrained_medoid,legacy_top3_medoid,macro_ovr_auroc,-0.00021341174777478322,-0.00207480676730864,0.0016428375237047621,2000
+svm_l1,regret_constrained_medoid,unrestricted_medoid,macro_ovr_auroc,0.000720945832735076,-0.004816960770863668,0.006282016893000334,2000
+xgboost,regret_constrained_medoid,direct,macro_ovr_auroc,-0.010388264238716194,-0.0222254616236017,0.003074936518863388,2000
+xgboost,regret_constrained_medoid,rfecv_only,macro_ovr_auroc,-0.004124814348796191,-0.014396187549443287,0.0062791129417769645,2000
+xgboost,regret_constrained_medoid,highest_locking_score,macro_ovr_auroc,0.0008955496637110816,-0.0035892842536368098,0.005369229961193808,2000
+xgboost,regret_constrained_medoid,legacy_top3_medoid,macro_ovr_auroc,0.0014937887728153632,-0.0025192248311762034,0.005977980651097503,2000
+xgboost,regret_constrained_medoid,unrestricted_medoid,macro_ovr_auroc,0.0005781774897684056,-0.004201570024568693,0.005272372278683242,2000
+boruta_rf,regret_constrained_medoid,direct,macro_ovr_auroc,-0.013793788993958889,-0.029998209085194412,0.000610305582014203,2000
+boruta_rf,regret_constrained_medoid,rfecv_only,macro_ovr_auroc,0.0018013995305380393,-0.0071862875762641635,0.0108140393175203,2000
+boruta_rf,regret_constrained_medoid,highest_locking_score,macro_ovr_auroc,0.0014531366371961507,-0.0016234609302083508,0.004589304619880419,2000
+boruta_rf,regret_constrained_medoid,legacy_top3_medoid,macro_ovr_auroc,0.0030435180803199957,-0.0009914609605178037,0.0070741809553097786,2000
+boruta_rf,regret_constrained_medoid,unrestricted_medoid,macro_ovr_auroc,0.001897748262397303,-0.004235518528712526,0.00802481920007136,2000

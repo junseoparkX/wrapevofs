@@ -1,0 +1,7 @@
+method,comparator,tail_p
+svm_l1,wrap_locked,0.16183816183816183
+svm_l1,elastic_net,0.3256743256743257
+xgboost,wrap_locked,0.057942057942057944
+xgboost,elastic_net,0.35664335664335667
+boruta_rf,wrap_locked,0.05194805194805195
+boruta_rf,elastic_net,0.7672327672327672

@@ -1,0 +1,713 @@
+{
+ "priority_counts": [
+  1976,
+  2941,
+  783
+ ],
+ "policies": [
+  {
+   "source": "TRANSBIG development example",
+   "target": "mean",
+   "minimum": "0.875",
+   "margin": "0.001",
+   "ranking": "highest",
+   "required_gain": null,
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 20,
+   "AUROC": {
+    "run": "0.8802151352611942",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "pass",
+    "run": "pass",
+    "rfe": "pass"
+   },
+   "action": "rfe",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.3334145854145854,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.33322677322677324,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 13,
+     "hold": 3,
+     "pass": 4
+    },
+    "mean_auroc": {
+     "hold": 3,
+     "pass": 17
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "mean",
+   "minimum": "0.875",
+   "margin": "0.001",
+   "ranking": "guarded",
+   "required_gain": "0.01",
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 20,
+   "AUROC": {
+    "run": "0.8802151352611942",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "pass",
+    "run": "pass",
+    "rfe": "pass"
+   },
+   "action": "start",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.3334145854145854,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.33322677322677324,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 13,
+     "hold": 3,
+     "pass": 4
+    },
+    "mean_auroc": {
+     "hold": 3,
+     "pass": 17
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "mean",
+   "minimum": "0.879",
+   "margin": "0.001",
+   "ranking": "highest",
+   "required_gain": null,
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 20,
+   "AUROC": {
+    "run": "0.8802151352611942",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "pass",
+    "rfe": "fail"
+   },
+   "action": "run",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.3334145854145854,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.33322677322677324,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 16,
+     "pass": 3,
+     "hold": 1
+    },
+    "mean_auroc": {
+     "fail": 7,
+     "pass": 10,
+     "hold": 3
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "mean",
+   "minimum": "0.879",
+   "margin": "0.001",
+   "ranking": "guarded",
+   "required_gain": "0.01",
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 20,
+   "AUROC": {
+    "run": "0.8802151352611942",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "pass",
+    "rfe": "fail"
+   },
+   "action": "run",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.3334145854145854,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.33322677322677324,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 16,
+     "pass": 3,
+     "hold": 1
+    },
+    "mean_auroc": {
+     "fail": 7,
+     "pass": 10,
+     "hold": 3
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "mean",
+   "minimum": "0.880",
+   "margin": "0.001",
+   "ranking": "highest",
+   "required_gain": null,
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 20,
+   "AUROC": {
+    "run": "0.8802151352611942",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "hold",
+    "rfe": "fail"
+   },
+   "action": "defer",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.3334145854145854,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.33322677322677324,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 17,
+     "hold": 1,
+     "pass": 2
+    },
+    "mean_auroc": {
+     "fail": 9,
+     "pass": 10,
+     "hold": 1
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "mean",
+   "minimum": "0.880",
+   "margin": "0.001",
+   "ranking": "guarded",
+   "required_gain": "0.01",
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 20,
+   "AUROC": {
+    "run": "0.8802151352611942",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "hold",
+    "rfe": "fail"
+   },
+   "action": "defer",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.3334145854145854,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.33322677322677324,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 17,
+     "hold": 1,
+     "pass": 2
+    },
+    "mean_auroc": {
+     "fail": 9,
+     "pass": 10,
+     "hold": 1
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "fixed",
+   "minimum": "0.875",
+   "margin": "0.001",
+   "ranking": "highest",
+   "required_gain": null,
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 1,
+   "AUROC": {
+    "run": "0.8754664179104477",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "pass",
+    "run": "hold",
+    "rfe": "pass"
+   },
+   "action": "rfe",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.32494172494172496,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.3146853146853147,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 13,
+     "hold": 3,
+     "pass": 4
+    },
+    "mean_auroc": {
+     "hold": 3,
+     "pass": 17
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "fixed",
+   "minimum": "0.875",
+   "margin": "0.001",
+   "ranking": "guarded",
+   "required_gain": "0.01",
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 1,
+   "AUROC": {
+    "run": "0.8754664179104477",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "pass",
+    "run": "hold",
+    "rfe": "pass"
+   },
+   "action": "start",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.32494172494172496,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.3146853146853147,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 13,
+     "hold": 3,
+     "pass": 4
+    },
+    "mean_auroc": {
+     "hold": 3,
+     "pass": 17
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "fixed",
+   "minimum": "0.879",
+   "margin": "0.001",
+   "ranking": "highest",
+   "required_gain": null,
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 1,
+   "AUROC": {
+    "run": "0.8754664179104477",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "fail",
+    "rfe": "fail"
+   },
+   "action": "redesign",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.32494172494172496,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.3146853146853147,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 16,
+     "pass": 3,
+     "hold": 1
+    },
+    "mean_auroc": {
+     "fail": 7,
+     "pass": 10,
+     "hold": 3
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "fixed",
+   "minimum": "0.879",
+   "margin": "0.001",
+   "ranking": "guarded",
+   "required_gain": "0.01",
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 1,
+   "AUROC": {
+    "run": "0.8754664179104477",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "fail",
+    "rfe": "fail"
+   },
+   "action": "redesign",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.32494172494172496,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.3146853146853147,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 16,
+     "pass": 3,
+     "hold": 1
+    },
+    "mean_auroc": {
+     "fail": 7,
+     "pass": 10,
+     "hold": 3
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "fixed",
+   "minimum": "0.880",
+   "margin": "0.001",
+   "ranking": "highest",
+   "required_gain": null,
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 1,
+   "AUROC": {
+    "run": "0.8754664179104477",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "fail",
+    "rfe": "fail"
+   },
+   "action": "redesign",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.32494172494172496,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.3146853146853147,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 17,
+     "hold": 1,
+     "pass": 2
+    },
+    "mean_auroc": {
+     "fail": 9,
+     "pass": 10,
+     "hold": 1
+    }
+   }
+  },
+  {
+   "source": "TRANSBIG development example",
+   "target": "fixed",
+   "minimum": "0.880",
+   "margin": "0.001",
+   "ranking": "guarded",
+   "required_gain": "0.01",
+   "order": [
+    "start",
+    "run",
+    "rfe"
+   ],
+   "proposal_seeds": [
+    10001,
+    10002,
+    10003,
+    10004,
+    10005
+   ],
+   "run_sets": 1,
+   "AUROC": {
+    "run": "0.8754664179104477",
+    "start": "0.8771571828358209",
+    "rfe": "0.8775069962686568"
+   },
+   "status": {
+    "start": "fail",
+    "run": "fail",
+    "rfe": "fail"
+   },
+   "action": "redesign",
+   "fold_J": [
+    {
+     "start": 0.33706293706293705,
+     "run": 0.32494172494172496,
+     "rfe": 0.36705960705960705
+    },
+    {
+     "start": 0.36317016317016315,
+     "run": 0.3146853146853147,
+     "rfe": 0.3594405594405594
+    }
+   ],
+   "sensitivity_all_sets": {
+    "repeat_1": {
+     "pass": 20
+    },
+    "repeat_2": {
+     "fail": 17,
+     "hold": 1,
+     "pass": 2
+    },
+    "mean_auroc": {
+     "fail": 9,
+     "pass": 10,
+     "hold": 1
+    }
+   }
+  }
+ ]
+}

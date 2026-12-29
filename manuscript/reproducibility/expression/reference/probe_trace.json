@@ -1,0 +1,24 @@
+{
+  "hatzis": {
+    "size_only_shared": 1,
+    "grouped_and_adaptive_shared": 6,
+    "size_only_identical_refits": 0,
+    "grouped_seed_any_CA12": 5,
+    "grouped_seed_204508_s_at": 3,
+    "grouped_seed_215867_x_at": 5,
+    "adaptive_any_CA12": 5,
+    "adaptive_204508_s_at": 3,
+    "adaptive_215867_x_at": 2
+  },
+  "hatzis_no_esr1": {
+    "size_only_shared": 2,
+    "grouped_and_adaptive_shared": 7,
+    "size_only_identical_refits": 0,
+    "grouped_seed_any_CA12": 5,
+    "grouped_seed_204508_s_at": 3,
+    "grouped_seed_215867_x_at": 5,
+    "adaptive_any_CA12": 5,
+    "adaptive_204508_s_at": 3,
+    "adaptive_215867_x_at": 2
+  }
+}

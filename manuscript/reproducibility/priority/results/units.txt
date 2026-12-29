@@ -1,0 +1,35 @@
+First seed set {'first_seed': '10001', 'last_seed': '10005', 'repeat_1': '0.8868936567164178', 'repeat_2': '0.8640391791044775', 'mean_auroc': '0.8754664179104477'}
+Minimum 0.875 order start vote RFE. Mean (['pass', 'pass', 'pass'], 'eligible') first (['pass', 'hold', 'pass'], 'eligible')
+repeat_1 states {'pass': 20} pass sets 20
+repeat_2 states {'fail': 13, 'hold': 3, 'pass': 4} pass sets 10016,10046,10066,10091
+Minimum 0.879 order start vote RFE. Mean (['fail', 'pass', 'fail'], 'eligible') first (['fail', 'fail', 'fail'], 'redesign')
+repeat_1 states {'pass': 20} pass sets 20
+repeat_2 states {'fail': 16, 'pass': 3, 'hold': 1} pass sets 10016,10066,10091
+Minimum 0.88 order start vote RFE. Mean (['fail', 'hold', 'fail'], 'defer') first (['fail', 'fail', 'fail'], 'redesign')
+repeat_1 states {'pass': 20} pass sets 20
+repeat_2 states {'fail': 17, 'hold': 1, 'pass': 2} pass sets 10066,10091
+TCGA M-V net count by screen {'boruta_rf': 128, 'svm_l1': 20, 'xgboost': 64}
+hatzis grouped_seed probe J 0.6064646464646465 unannotated unique probe count 0
+probe totals removed and added, refits i to j for i < j 20 20
+symbol totals removed and added, refits i to j for i < j 14 20
+ 1 to 4 symbol losses/additions 0 1
+  keep_as_unique set sizes [7, 7, 7, 8, 8] mean symbol J 0.6347222222222222 pair 1/4 7/9 7/8
+hatzis adaptive probe J 0.3861072261072261 unannotated unique probe count 0
+probe totals removed and added, refits i to j for i < j 36 36
+symbol totals removed and added, refits i to j for i < j 30 30
+ 1 to 4 symbol losses/additions 2 2
+  keep_as_unique set sizes [8, 8, 8, 8, 8] mean symbol J 0.4593939393939394 pair 1/4 5/11 3/5
+hatzis_no_esr1 grouped_seed probe J 0.591919191919192 unannotated unique probe count 0
+probe totals removed and added, refits i to j for i < j 21 21
+symbol totals removed and added, refits i to j for i < j 18 18
+ 1 to 4 symbol losses/additions 1 0
+  keep_as_unique set sizes [8, 7, 7, 7, 8] mean symbol J 0.6175 pair 1/4 7/9 7/8
+hatzis_no_esr1 adaptive probe J 0.3861072261072261 unannotated unique probe count 1
+probe totals removed and added, refits i to j for i < j 36 36
+symbol totals removed and added, refits i to j for i < j 30 30
+ 1 to 4 symbol losses/additions 2 2
+  keep_as_unique set sizes [8, 8, 8, 8, 8] mean symbol J 0.4593939393939394 pair 1/4 5/11 3/5
+probe totals removed and added, refits i to j for i < j 36 36
+symbol totals removed and added, refits i to j for i < j 29 27
+ 1 to 4 symbol losses/additions 2 1
+  drop set sizes [8, 8, 8, 7, 8] mean symbol J 0.4781818181818182 pair 1/4 5/11 2/3

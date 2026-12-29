@@ -1,0 +1,50 @@
+--- a/software/src/wrapevofs/locking.py
++++ b/software/src/wrapevofs/locking.py
+@@ -8,6 +8,7 @@
+ from __future__ import annotations
+ 
+ import hashlib
++from fractions import Fraction
+ import json
+ from dataclasses import asdict, dataclass, field
+ from typing import Any, Iterable, Mapping, Sequence
+@@ -427,10 +428,20 @@
+         tie_break_path = "mean_jaccard > higher_locking_score > lower_run_id"
+         selected = selection_order[0]
+     else:
++        # Equal rational means must reach the score/size/hash tie-break.
++        # Each eligible run has a vote, including copies of the same mask.
++        members = {c.run_id: frozenset(c.features) for c in pool}
++        exact_mean = {}
++        for run_id, left in members.items():
++            exact_mean[run_id] = sum(
++                Fraction(len(left & right), len(left | right))
++                for other_id, right in members.items() if other_id != run_id
++            ) / (len(pool) - 1)
++            mean_jaccard[run_id] = float(exact_mean[run_id])
+         selection_order = sorted(
+             pool,
+             key=lambda candidate: (
+-                -mean_jaccard[candidate.run_id],
++                -exact_mean[candidate.run_id],
+                 -candidate.locking_score,
+                 len(candidate.features),
+                 stable_mask_hashes[candidate.run_id],
+@@ -441,7 +452,7 @@
+             "stable_mask_hash"
+         )
+         best_selection_key = (
+-            -mean_jaccard[selection_order[0].run_id],
++            -exact_mean[selection_order[0].run_id],
+             -selection_order[0].locking_score,
+             len(selection_order[0].features),
+             stable_mask_hashes[selection_order[0].run_id],
+@@ -450,7 +461,7 @@
+             candidate
+             for candidate in selection_order
+             if (
+-                -mean_jaccard[candidate.run_id],
++                -exact_mean[candidate.run_id],
+                 -candidate.locking_score,
+                 len(candidate.features),
+                 stable_mask_hashes[candidate.run_id],

@@ -1,0 +1,52 @@
+{
+  "ER_negative": 64,
+  "ER_positive": 134,
+  "PMID": 17545524,
+  "ambiguous_ER": 0,
+  "centre_sha256_int64": "29017375dd32ebc1f6345472f98b8f89a5ce7131336076196851b7b736ef5c47",
+  "dictionary": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7390/suppl/GSE7390_transbig2006affy_README.txt",
+  "expression": "GEO Series Matrix, MAS5 target 600, unchanged",
+  "input_sha256_float64": "9e0662003a74f9113855c9843da476538074e10cde01cf9063b0198e7c9eb7ca",
+  "label_sha256_int64": "2302faadf5e235c4cf45909d25b4b1089c90e1e5218bc3848c5f6ea76bd756cf",
+  "matrix": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE7nnn/GSE7390/matrix/GSE7390_series_matrix.txt.gz",
+  "nonfinite_entries": 0,
+  "platform": "GPL96",
+  "probe_order_sha256": "0ee13029082b4eb63091f2ae7d0516cd02894523953be49f0cddb233e86a8adb",
+  "repeated_observations": 0,
+  "retained": 198,
+  "retained_by_hospital": {
+    "GUY": {
+      "ER_negative": 13,
+      "ER_positive": 23
+    },
+    "IGR": {
+      "ER_negative": 12,
+      "ER_positive": 38
+    },
+    "JRH": {
+      "ER_negative": 13,
+      "ER_positive": 11
+    },
+    "KAR": {
+      "ER_negative": 13,
+      "ER_positive": 38
+    },
+    "RH": {
+      "ER_negative": 13,
+      "ER_positive": 24
+    }
+  },
+  "series": "GSE7390",
+  "sha256": {
+    "matrix/GSE7390_series_matrix.txt.gz": "950cde4ba15f919d11cd446657798600776b1f9c84db180ff8e7c1af727780cc",
+    "suppl/GSE7390_transbig2006affy_README.txt": "cc93c6ee10b490e6077baf705e02eb2fdd118d9a663cd2f07ccc049e99997056"
+  },
+  "source_probes": 22283,
+  "source_samples": 198,
+  "unique_accessions": 198,
+  "unique_hospital_patient_pairs": 198,
+  "unique_institutional_identifiers": 197,
+  "unique_probes": 22283,
+  "unique_profiles": 198,
+  "unique_sample_names": 198
+}

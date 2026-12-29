@@ -1,0 +1,7 @@
+﻿Analysis,Draw (zero based),Shared probes,Jaccard,Adaptive only,Conditional control only,AUROC adaptive minus control,Lower 95%,Upper 95%,Identical refits (of 5)
+hatzis,0,6,0.75,217838_s_at EVL,215729_s_at VGLL1,-0.01087673038892556,-0.028900241705119838,0.004726983080641605,2
+hatzis,1,5,0.5555555555555556,212956_at TBC1D9 | 217838_s_at EVL,209602_s_at GATA3 | 215729_s_at VGLL1,-0.01702922434629761,-0.040872885080202204,0.002966381015161448,1
+hatzis,2,6,0.75,217838_s_at EVL,215729_s_at VGLL1,-0.01087673038892556,-0.028900241705119838,0.004726983080641605,3
+hatzis_no_esr1,0,8,1.0,,,0.0,0.0,0.0,1
+hatzis_no_esr1,1,8,1.0,,,0.0,0.0,0.0,1
+hatzis_no_esr1,2,8,1.0,,,0.0,0.0,0.0,2

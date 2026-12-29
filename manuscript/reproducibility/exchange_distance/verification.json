@@ -1,0 +1,17 @@
+{
+  "selection": "aa2ac8d5d6081f0aa1f532d3aa3f2c2ae564b0c05de68e94ef8a9ad5f95c31c3",
+  "aggregate": "22a45de7626876d770bcc67fb343ab7c7115c2588ae6e1708df8fecb4269af75",
+  "code": "bb8e284245a8fc40046aa54a1aa09511dcbf27197860cff2ab0c668b70348d42",
+  "baseline": "637b402c098019cac247d1ea952d6d2c31aac9628a1d00956cf4bb53ef0b218f",
+  "matched": 60,
+  "checks": 384,
+  "fits": 349,
+  "utc": "2026-12-12T18:23:45+00:00",
+  "checked_auc_values": 120060,
+  "new_unique_evaluations": 24241,
+  "unique_inputs": 50,
+  "participants": 491,
+  "searches": 2000,
+  "fold_level_arms_verified": 720,
+  "archive": "788b579a1870e5f30fd567de93aed5b82bc0527ddeff4f4f4732135974c97826"
+}
